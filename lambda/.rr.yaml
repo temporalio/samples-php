@@ -16,16 +16,14 @@ temporal:
   activities:
     num_workers: 2
     allocate_timeout: 5s
-
-# Served by the lambda plugin, which takes over only when
-# AWS_LAMBDA_RUNTIME_API is present in the environment.
-lambda:
-  # Reserved before the invocation deadline to stop the Temporal workers and
-  # answer the Runtime API. Must exceed graceful_timeout.
-  shutdown_buffer: 6s
-  # How long the workers may drain in-flight tasks. It also becomes the
-  # worker's WorkerStopTimeout unless worker.php sets one.
-  graceful_timeout: 5s
+  # Read only when AWS_LAMBDA_RUNTIME_API is present in the environment.
+  lambda:
+    # Reserved before the invocation deadline to stop the Temporal workers and
+    # answer the Runtime API. Must exceed graceful_timeout.
+    shutdown_buffer: 6s
+    # How long the workers may drain in-flight tasks. It also bounds the
+    # worker's WorkerStopTimeout.
+    graceful_timeout: 5s
 
 logs:
   mode: production

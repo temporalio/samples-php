@@ -7,7 +7,7 @@
   "prefer-stable": true,
   "require": {
     "php": ">=8.1",
-    "temporal/sdk": "^2.17"
+    "temporal/sdk": "^2.20"
   },
   "autoload": {
     "psr-4": {
