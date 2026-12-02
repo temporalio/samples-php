@@ -89,7 +89,7 @@ Run the following command to download the necessary binaries:
 composer get:binaries
 ```
 
-Note: If installing RoadRunner manually, use the 2025.1 release series required by the SDK version in the committed lockfile, as specified in `app/dload.xml`.
+Note: If installing RoadRunner manually, use the 3.3 release series or later, as specified in `app/dload.xml`.
 
 Note: Check the [Quick install guide](https://docs.temporal.io/docs/server/quick-install) to install Temporal Server manually.
 
@@ -178,6 +178,8 @@ The following samples demonstrate some of the more complex aspects associated wi
 - **[Subscription](https://github.com/temporalio/samples-php/tree/master/app/src/Subscription)**: Demonstrates a long-running process associated with a user ID. The process charges the user once every 30 days after a one month free trial period.
 
 - **[Interceptors](https://github.com/temporalio/samples-php/tree/master/app/src/Interceptors)**: Demonstrates how to use Workflow and Activity interceptors to implement custom logic.
+
+- **[ExternalStorage](https://github.com/temporalio/samples-php/tree/master/app/src/ExternalStorage)**: Demonstrates how to store large payloads in S3 and keep only references in the Workflow history.
 
 ### Testing samples
 

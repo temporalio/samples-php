@@ -1,0 +1,23 @@
+version: "3"
+
+rpc:
+  listen: tcp://127.0.0.1:6002
+
+server:
+  command: "php worker.php"
+
+temporal:
+  address: ${TEMPORAL_ADDRESS:-localhost:7233}
+  activities:
+    num_workers: 2
+  external_storage:
+    driver: s3
+    s3:
+      bucket: ${S3_BUCKET:-temporal-payloads}
+      region: ${AWS_REGION:-us-east-1}
+      endpoint: ${S3_ENDPOINT}
+      force_path_style: true
+
+logs:
+  level: info
+  mode: development
