@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c2e9513b840e3aff67d99c84357cd298",
+    "content-hash": "3a870ecf469736a2c6a2a497c3c85508",
     "packages": [
         {
             "name": "brick/math",
@@ -5205,16 +5205,16 @@
         },
         {
             "name": "temporal/sdk",
-            "version": "dev-feature/standalone-activities",
+            "version": "v2.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/temporalio/sdk-php.git",
-                "reference": "668a568638639760975cb801d7c292dee1a5b0fc"
+                "reference": "d86f4b0779ef56ef3ef83dbd6ba49371f5793a62"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/668a568638639760975cb801d7c292dee1a5b0fc",
-                "reference": "668a568638639760975cb801d7c292dee1a5b0fc",
+                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/d86f4b0779ef56ef3ef83dbd6ba49371f5793a62",
+                "reference": "d86f4b0779ef56ef3ef83dbd6ba49371f5793a62",
                 "shasum": ""
             },
             "require": {
@@ -5222,7 +5222,7 @@
                 "ext-json": "*",
                 "google/common-protos": "^4.9",
                 "google/protobuf": "^4.33.6 || ^5.34.0",
-                "grpc/grpc": "^1.57",
+                "grpc/grpc": "^1.84.1",
                 "internal/destroy": "^1.0",
                 "internal/promise": "^3.4",
                 "nesbot/carbon": "^3.8.4",
@@ -5237,12 +5237,13 @@
                 "roadrunner/version-checker": "^1.4.1",
                 "roadrunner/worker": "^3.8.2",
                 "spiral/attributes": "^3.1.8",
-                "symfony/filesystem": "^6.4.24 || ^7.0 || ^8.0",
-                "symfony/http-client": "^6.4.17 || ^7.0 || ^8.0",
+                "symfony/filesystem": "^6.4.50 || ^7.0 || ^8.0",
+                "symfony/http-client": "^6.4.51 || ^7.0 || ^8.0",
                 "symfony/polyfill-php83": "^1.31.0",
                 "symfony/process": "^6.4.33 || ^7.0 || ^8.0"
             },
             "require-dev": {
+                "aws/aws-sdk-php": "^3.300",
                 "buggregator/trap": "^1.13.0",
                 "composer/composer": "^2.8.4",
                 "cweagans/composer-patches": "^2.0",
@@ -5261,6 +5262,7 @@
                 "vimeo/psalm": "^5.26.1 || ^6.2"
             },
             "suggest": {
+                "aws/aws-sdk-php": "For the S3 external storage driver",
                 "buggregator/trap": "For better debugging",
                 "ext-grpc": "For Client calls",
                 "ext-protobuf": "For better performance",
@@ -5269,89 +5271,33 @@
             },
             "type": "library",
             "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "from": "github",
+                            "package": "temporalio/skill-temporal-developer"
+                        }
+                    ]
+                },
                 "patches": {
                     "phpunit/phpunit": {
-                        "Improve assertInstanceOf error message": "patches/phpunit-instance-of.patch",
-                        "Make runTest protected": "patches/phpunit-run-test-protected.patch"
+                        "Make runTest protected": "patches/phpunit-run-test-protected.patch",
+                        "Improve assertInstanceOf error message": "patches/phpunit-instance-of.patch"
                     }
                 }
             },
             "autoload": {
-                "psr-4": {
-                    "Temporal\\Api\\Testservice\\": "testing/api/testservice/Temporal/Api/Testservice",
-                    "GPBMetadata\\Temporal\\Api\\Testservice\\": "testing/api/testservice/GPBMetadata/Temporal/Api/Testservice",
-                    "Temporal\\Testing\\": "testing/src",
-                    "Temporal\\": "src"
-                },
                 "files": [
                     "src/include.php"
-                ]
-            },
-            "autoload-dev": {
+                ],
                 "psr-4": {
-                    "Temporal\\Tests\\Acceptance\\App\\": "tests/Acceptance/App",
-                    "Temporal\\Tests\\Interceptor\\": "tests/Fixtures/src/Interceptor",
-                    "Temporal\\Tests\\Workflow\\": "tests/Fixtures/src/Workflow",
-                    "Temporal\\Tests\\Activity\\": "tests/Fixtures/src/Activity",
-                    "Temporal\\Tests\\DTO\\": "tests/Fixtures/src/DTO",
-                    "Temporal\\Tests\\Proto\\": "tests/Fixtures/src/Proto",
-                    "Temporal\\Tests\\": "tests"
+                    "Temporal\\": "src",
+                    "Temporal\\Testing\\": "testing/src",
+                    "Temporal\\Api\\Testservice\\": "testing/api/testservice/Temporal/Api/Testservice",
+                    "GPBMetadata\\Temporal\\Api\\Testservice\\": "testing/api/testservice/GPBMetadata/Temporal/Api/Testservice"
                 }
             },
-            "scripts": {
-                "get:binaries": [
-                    "dload get --no-interaction -vv",
-                    "Temporal\\Worker\\Transport\\RoadRunnerVersionChecker::postUpdate"
-                ],
-                "cs:diff": [
-                    "php-cs-fixer fix --dry-run -v --diff --show-progress dots"
-                ],
-                "cs:fix": [
-                    "php-cs-fixer fix -v"
-                ],
-                "psalm": [
-                    "psalm"
-                ],
-                "psalm:baseline": [
-                    "psalm --set-baseline=psalm-baseline.xml"
-                ],
-                "bench": [
-                    "phpbench run --report=aggregate"
-                ],
-                "test:unit": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=Unit --color=always --testdox"
-                ],
-                "test:func": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=Functional --color=always --testdox"
-                ],
-                "test:func-timeskip": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=Functional-TimeSkipping --color=always --testdox"
-                ],
-                "test:arch": [
-                    "phpunit --testsuite=Arch --color=always --testdox"
-                ],
-                "test:accept": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=Acceptance --color=always --testdox"
-                ],
-                "test:accept-slow": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=\"Acceptance-Slow\" --color=always --testdox"
-                ],
-                "test:accept-fast": [
-                    "tests/runner.php vendor/bin/phpunit --testsuite=\"Acceptance-Fast\" --color=always --testdox"
-                ],
-                "transcripts:last": [
-                    "php tests/Acceptance/transcript-merge.php"
-                ],
-                "transcripts:list": [
-                    "php tests/Acceptance/transcript-merge.php --list"
-                ],
-                "transcripts:merge": [
-                    "php tests/Acceptance/transcript-merge.php"
-                ],
-                "transcripts:clean": [
-                    "rm -rf runtime/tests/transcripts/*"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5368,12 +5314,12 @@
                 "workflow"
             ],
             "support": {
-                "forum": "https://community.temporal.io",
                 "docs": "https://docs.temporal.io",
+                "forum": "https://community.temporal.io",
                 "issues": "https://github.com/temporalio/sdk-php/issues",
                 "source": "https://github.com/temporalio/sdk-php"
             },
-            "time": "2026-11-06T13:49:33+00:00"
+            "time": "2026-12-02T14:30:27+00:00"
         },
         {
             "name": "yiisoft/injector",
@@ -7447,18 +7393,9 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "temporal/sdk",
-            "version": "dev-feature/standalone-activities",
-            "alias": "2.21.0",
-            "alias_normalized": "2.21.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "temporal/sdk": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {},
