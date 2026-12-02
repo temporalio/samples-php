@@ -137,6 +137,8 @@ The following samples demonstrate much of the basic functionality and capabiliti
 
 - **[CancellationScope](https://github.com/temporalio/samples-php/blob/master/app/src/CancellationScope)**: How to explicitly cancel parts of a Workflow
 
+- **[CancelReason](https://github.com/temporalio/samples-php/tree/master/app/src/CancelReason)**: How to cancel a Workflow with a reason and read the reason in the Workflow
+
 - **[Child](https://github.com/temporalio/samples-php/blob/master/app/src/Child)**: Example of a child Workflow
 
 - **[Cron](https://github.com/temporalio/samples-php/blob/master/app/src/Cron)**: A Workflow that is executed according to a cron schedule
