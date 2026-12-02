@@ -44,7 +44,7 @@ class ExecuteCommand extends Command
         $output->writeln("Canceling the workflow with a reason... ");
         $this->workflowClient
             ->newUntypedRunningWorkflowStub($run->getExecution()->getID())
-            ->cancel('The order was withdrawn by the customer');
+            ->cancel('The customer canceled the order');
 
         $output->writeln(sprintf("Result:\n<info>%s</info>", $run->getResult()));
 
