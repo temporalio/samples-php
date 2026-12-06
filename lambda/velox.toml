@@ -1,0 +1,35 @@
+# Builds a RoadRunner binary that contains only what a Temporal worker on AWS
+# Lambda needs. Build it with:
+#
+#   vx build -c velox.toml -o .
+#
+[roadrunner]
+ref = "v3.2.0"
+
+[log]
+level = "info"
+mode = "production"
+
+# Lambda runs linux; set arch to amd64 for an x86 function.
+[target_platform]
+os = "linux"
+arch = "arm64"
+
+[github.token]
+token = "${GITHUB_TOKEN}"
+
+[plugins.logger]
+tag = "latest"
+module_name = "github.com/roadrunner-server/logger/v6"
+
+[plugins.server]
+tag = "latest"
+module_name = "github.com/roadrunner-server/server/v6"
+
+[plugins.rpc]
+tag = "latest"
+module_name = "github.com/roadrunner-server/rpc/v6"
+
+[plugins.temporal]
+tag = "v6.2.0"
+module_name = "github.com/temporalio/roadrunner-temporal/v6"
