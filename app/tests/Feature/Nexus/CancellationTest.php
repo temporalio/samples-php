@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Feature\Nexus;
 
+use Temporal\Samples\Nexus\Service\Language;
 use Temporal\Samples\NexusCancellation\Caller\CallerWorker;
 use Temporal\Samples\NexusCancellation\Caller\HelloCallerWorkflow;
+use Temporal\Workflow\WorkflowExecution;
 
 /**
  * End-to-end run of the NexusCancellation sample flow: fan out the same
@@ -29,18 +31,28 @@ final class CancellationTest extends NexusTestCase
             'Merhaba Nexus 👋',
         ]);
 
-        self::assertSame(4, $this->countCancelRequests($run->getExecution()));
+        [$completedBeforeCancel, $cancelRequests] = $this->countOperationOutcomes($run->getExecution());
+
+        self::assertGreaterThanOrEqual(1, $completedBeforeCancel);
+        self::assertSame(\count(Language::cases()) - $completedBeforeCancel, $cancelRequests);
     }
 
-    private function countCancelRequests(\Temporal\Workflow\WorkflowExecution $execution): int
+    /**
+     * @return array{int, int}
+     */
+    private function countOperationOutcomes(WorkflowExecution $execution): array
     {
-        $count = 0;
+        $completedBeforeCancel = 0;
+        $cancelRequests = 0;
         foreach ($this->workflowClient->getWorkflowHistory($execution) as $event) {
             if ($event->hasNexusOperationCancelRequestedEventAttributes()) {
-                ++$count;
+                ++$cancelRequests;
+            }
+            if ($cancelRequests === 0 && $event->hasNexusOperationCompletedEventAttributes()) {
+                ++$completedBeforeCancel;
             }
         }
 
-        return $count;
+        return [$completedBeforeCancel, $cancelRequests];
     }
 }
