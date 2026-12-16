@@ -16,7 +16,7 @@ final class SampleNexusService
         private readonly ExternalJobClient $client = new ExternalJobClient(),
     ) {}
 
-    #[AsyncOperation(output: JobResult::class, input: JobInput::class)]
+    #[AsyncOperation(resultType: JobResult::class, input: JobInput::class)]
     public function startJob(): JobOperationHandler
     {
         return new JobOperationHandler($this->client);

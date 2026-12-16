@@ -12,7 +12,7 @@ use Temporal\Nexus\WorkflowHandle;
 #[Service]
 interface SampleNexusService
 {
-    #[AsyncOperation(output: HelloOutput::class)]
+    #[AsyncOperation(resultType: HelloOutput::class)]
     public function hello(HelloInput $input): WorkflowHandle;
 
     #[Operation]

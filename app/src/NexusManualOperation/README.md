@@ -14,7 +14,7 @@ here one object owns the whole lifecycle:
 
 The `#[Service]` attribute sits on a self-contained **class** — no interface
 is needed, because the operation's wire contract (input/output types) lives
-on the `#[AsyncOperation(output: ..., input: ...)]` attribute of the
+on the `#[AsyncOperation(resultType: ..., input: ...)]` attribute of the
 zero-parameter factory method, which runs once at worker registration. No
 `WorkflowClient` is needed either: nothing starts a backing workflow.
 

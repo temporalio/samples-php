@@ -5,7 +5,7 @@ service hosted by a handler worker in `my-target-namespace`. Two operations:
 
 - `echo` — synchronous (`#[Operation]`)
 - `hello` — async, `WorkflowRunOperation`, starts `HelloHandlerWorkflow`
-  server-side (`#[AsyncOperation(output: HelloOutput::class)]`)
+  server-side (`#[AsyncOperation(resultType: HelloOutput::class)]`)
 
 Two caller workflows:
 
