@@ -7,7 +7,7 @@ workflow run), here one object owns the whole lifecycle:
 
 - `start()` decides **at runtime** whether to answer synchronously
   (`OperationStartResult::sync(...)` — no token issued) or asynchronously
-  (`OperationStartResult::async(new OperationInfo($token, ...))` — the
+  (`OperationStartResult::async($token)` — the
   handler mints its **own token**, here the external job id).
 - `cancel()` receives that same token back via
   `$details->operationToken` and aborts the external job.

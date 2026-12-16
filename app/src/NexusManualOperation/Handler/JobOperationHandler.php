@@ -9,8 +9,6 @@ use Temporal\Nexus\Handler\OperationContext;
 use Temporal\Nexus\Handler\OperationHandlerInterface;
 use Temporal\Nexus\Handler\OperationStartDetails;
 use Temporal\Nexus\Handler\OperationStartResult;
-use Temporal\Nexus\OperationInfo;
-use Temporal\Nexus\OperationState;
 use Temporal\Samples\NexusManualOperation\Service\JobInput;
 use Temporal\Samples\NexusManualOperation\Service\JobResult;
 
@@ -32,7 +30,7 @@ final class JobOperationHandler implements OperationHandlerInterface
 
         $jobId = $this->client->submit($param->jobName, $details->requestId);
 
-        return OperationStartResult::async(new OperationInfo($jobId, OperationState::Running));
+        return OperationStartResult::async($jobId);
     }
 
     public function cancel(
