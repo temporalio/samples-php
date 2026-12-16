@@ -15,7 +15,7 @@ Two caller workflows:
 
 - `EchoCallerWorkflow` — typed stub, sync op.
 - `HelloCallerWorkflow` — untyped stub via
-  `Workflow::newUntypedNexusOperationStub()`. `start()` resolves with a
+  `Workflow::newUntypedNexusServiceStub()`. `start()` resolves with a
   `NexusOperationHandle` that exposes `operationToken` (string for async,
   null for sync) before `getResult()` resolves with the typed result.
 

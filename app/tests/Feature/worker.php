@@ -45,6 +45,10 @@ $workerFactory->newWorker(taskQueue: 'tests')
     ->registerActivity(
         \Temporal\Samples\SimpleActivity\GreetingActivity::class,
         fn() => new \Temporal\Samples\SimpleActivity\GreetingActivity(),
+    )
+    ->registerActivity(
+        \Temporal\Samples\StandaloneActivity\GreetingActivity::class,
+        fn() => new \Temporal\Samples\StandaloneActivity\GreetingActivity(),
     );
 
 // === Nexus Feature tests ===

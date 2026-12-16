@@ -20,6 +20,7 @@ $httpPort = getenv('TEMPORAL_HTTP_PORT') ?: '7246';
 $environment->startTemporalServer(
     parameters: [
         '--http-port', $httpPort,
+        '--dynamic-config-value', 'frontend.activityAPIsEnabled=true',
     ],
 );
 // rr's `-c` is resolved relative to its `-w` workdir, while

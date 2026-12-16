@@ -11,15 +11,15 @@ use Temporal\Samples\Nexus\Service\Language;
 use Temporal\Workflow;
 use Temporal\Workflow\NexusOperationHandle;
 use Temporal\Workflow\NexusOperationOptions;
-use Temporal\Workflow\NexusOperationStubInterface;
+use Temporal\Workflow\NexusServiceStubInterface;
 
 class HelloCallerWorkflowImpl implements HelloCallerWorkflow
 {
-    private NexusOperationStubInterface $sampleNexusService;
+    private NexusServiceStubInterface $sampleNexusService;
 
     public function __construct()
     {
-        $this->sampleNexusService = Workflow::newUntypedNexusOperationStub(
+        $this->sampleNexusService = Workflow::newUntypedNexusServiceStub(
             NexusOperationOptions::new()
                 ->withEndpoint(CallerWorker::ENDPOINT_NAME)
                 ->withService('SampleNexusService')

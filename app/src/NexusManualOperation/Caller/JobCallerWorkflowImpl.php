@@ -13,15 +13,15 @@ use Temporal\Workflow;
 use Temporal\Workflow\NexusOperationCancellationType;
 use Temporal\Workflow\NexusOperationHandle;
 use Temporal\Workflow\NexusOperationOptions;
-use Temporal\Workflow\NexusOperationStubInterface;
+use Temporal\Workflow\NexusServiceStubInterface;
 
 class JobCallerWorkflowImpl implements JobCallerWorkflow
 {
-    private NexusOperationStubInterface $stub;
+    private NexusServiceStubInterface $stub;
 
     public function __construct()
     {
-        $this->stub = Workflow::newUntypedNexusOperationStub(
+        $this->stub = Workflow::newUntypedNexusServiceStub(
             NexusOperationOptions::new()
                 ->withEndpoint(CallerWorker::ENDPOINT_NAME)
                 ->withService('SampleNexusService')

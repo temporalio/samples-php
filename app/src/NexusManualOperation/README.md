@@ -21,7 +21,7 @@ Nexus completion callback (`$details->callbackUrl`) and is out of scope here —
 the sample demonstrates the sync fast-path, the custom token, and cancel.
 
 The caller (`JobCallerWorkflow`) uses the **untyped** stub
-(`Workflow::newUntypedNexusOperationStub()`): call 1 with `instant: true`
+(`Workflow::newUntypedNexusServiceStub()`): call 1 with `instant: true`
 returns immediately with a `null` token; call 2 runs async inside a
 cancellable scope, the caller reads the handler-issued `job-...` token and
 then cancels the scope, which routes to the handler's `cancel()`.
