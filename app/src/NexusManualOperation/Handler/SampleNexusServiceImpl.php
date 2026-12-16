@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 namespace Temporal\Samples\NexusManualOperation\Handler;
 
-use Temporal\Nexus\Attribute\AsyncOperation;
-use Temporal\Nexus\Attribute\Service;
-use Temporal\Samples\NexusManualOperation\Service\JobInput;
-use Temporal\Samples\NexusManualOperation\Service\JobResult;
+use Temporal\Nexus\Attribute\ServiceHandler;
+use Temporal\Samples\NexusManualOperation\Service\SampleNexusService;
 
-#[Service]
-final class SampleNexusService
+#[ServiceHandler(SampleNexusService::class)]
+final class SampleNexusServiceImpl
 {
     public function __construct(
         private readonly ExternalJobClient $client = new ExternalJobClient(),
     ) {}
 
-    #[AsyncOperation(resultType: JobResult::class, input: JobInput::class)]
     public function startJob(): JobOperationHandler
     {
         return new JobOperationHandler($this->client);

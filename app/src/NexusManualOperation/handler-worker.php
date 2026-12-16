@@ -10,7 +10,7 @@
 declare(strict_types=1);
 
 use Temporal\Samples\NexusManualOperation\Handler\HandlerWorker;
-use Temporal\Samples\NexusManualOperation\Handler\SampleNexusService;
+use Temporal\Samples\NexusManualOperation\Handler\SampleNexusServiceImpl;
 use Temporal\WorkerFactory;
 
 ini_set('display_errors', 'stderr');
@@ -19,6 +19,6 @@ include "../../vendor/autoload.php";
 $factory = WorkerFactory::create();
 
 $worker = $factory->newWorker(HandlerWorker::TASK_QUEUE);
-$worker->registerNexusServiceImplementation(new SampleNexusService());
+$worker->registerNexusServiceImplementation(new SampleNexusServiceImpl());
 
 $factory->run();

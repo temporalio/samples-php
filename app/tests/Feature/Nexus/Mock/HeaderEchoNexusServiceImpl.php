@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Feature\Nexus\Mock;
 
+use Temporal\Nexus\Attribute\ServiceHandler;
+use Temporal\Nexus\Handler\OperationStartResult;
 use Temporal\Nexus\Nexus;
-use Temporal\Nexus\WorkflowHandle;
+use Temporal\Nexus\NexusClient;
 use Temporal\Samples\NexusContextPropagation\Handler\SampleNexusServiceImpl;
 use Temporal\Samples\Nexus\Service\EchoInput;
 use Temporal\Samples\Nexus\Service\EchoOutput;
 use Temporal\Samples\Nexus\Service\HelloInput;
+use Temporal\Samples\Nexus\Service\HelloOutput;
 use Temporal\Samples\Nexus\Service\SampleNexusService;
 
 /**
@@ -18,7 +21,8 @@ use Temporal\Samples\Nexus\Service\SampleNexusService;
  * test can assert the header crossed the Nexus boundary. The production
  * service only logs it. `hello` delegates to the production implementation.
  */
-final class HeaderEchoNexusServiceImpl implements SampleNexusService
+#[ServiceHandler(SampleNexusService::class)]
+final class HeaderEchoNexusServiceImpl
 {
     public const MISSING = '<missing>';
 
@@ -36,8 +40,11 @@ final class HeaderEchoNexusServiceImpl implements SampleNexusService
         return new EchoOutput($headers->get('x-nexus-caller-workflow-id') ?? self::MISSING);
     }
 
-    public function hello(HelloInput $input): WorkflowHandle
+    /**
+     * @return OperationStartResult<HelloOutput>
+     */
+    public function hello(NexusClient $client, HelloInput $input): OperationStartResult
     {
-        return $this->inner->hello($input);
+        return $this->inner->hello($client, $input);
     }
 }

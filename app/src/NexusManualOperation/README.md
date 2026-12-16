@@ -1,9 +1,9 @@
 # Nexus Manual Operation sample
 
 The third Nexus handler form: a **manual** operation backed by an
-`OperationHandlerInterface` object. Unlike `#[Operation]` (sync method) and
-the `WorkflowHandle`-returning `#[AsyncOperation]` (SDK-managed workflow run),
-here one object owns the whole lifecycle:
+`OperationHandlerInterface` object. Unlike a method that returns the result
+(sync) and a method that returns `NexusClient::startWorkflow()` (SDK-managed
+workflow run), here one object owns the whole lifecycle:
 
 - `start()` decides **at runtime** whether to answer synchronously
   (`OperationStartResult::sync(...)` — no token issued) or asynchronously
@@ -12,11 +12,9 @@ here one object owns the whole lifecycle:
 - `cancel()` receives that same token back via
   `$details->operationToken` and aborts the external job.
 
-The `#[Service]` attribute sits on a self-contained **class** — no interface
-is needed, because the operation's wire contract (input/output types) lives
-on the `#[AsyncOperation(resultType: ..., input: ...)]` attribute of the
-zero-parameter factory method, which runs once at worker registration. No
-`WorkflowClient` is needed either: nothing starts a backing workflow.
+The input and output types come from the `SampleNexusService` contract. The
+`startJob()` method of the handler is a zero-parameter factory, which runs once.
+No `WorkflowClient` is needed: nothing starts a backing workflow.
 
 Completion of the async result is delivered by the external system via the
 Nexus completion callback (`$details->callbackUrl`) and is out of scope here —

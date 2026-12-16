@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Tests\Feature\Nexus\Mock;
 
 use Temporal\Client\WorkflowOptions;
+use Temporal\Nexus\Attribute\ServiceHandler;
+use Temporal\Nexus\Handler\OperationStartResult;
 use Temporal\Nexus\Nexus;
-use Temporal\Nexus\WorkflowHandle;
+use Temporal\Nexus\NexusClient;
 use Temporal\Samples\Nexus\Service\EchoInput;
 use Temporal\Samples\Nexus\Service\EchoOutput;
 use Temporal\Samples\Nexus\Service\HelloInput;
+use Temporal\Samples\Nexus\Service\HelloOutput;
 use Temporal\Samples\Nexus\Service\SampleNexusService;
 
 /**
@@ -19,7 +22,8 @@ use Temporal\Samples\Nexus\Service\SampleNexusService;
  * {@see MockHelloHandlerWorkflowImpl} so the async-op wire still resolves
  * end-to-end.
  */
-final class MockSampleNexusServiceImpl implements SampleNexusService
+#[ServiceHandler(SampleNexusService::class)]
+final class MockSampleNexusServiceImpl
 {
     public const ECHO_CANNED = 'echo response from service mock';
 
@@ -28,9 +32,12 @@ final class MockSampleNexusServiceImpl implements SampleNexusService
         return new EchoOutput(self::ECHO_CANNED);
     }
 
-    public function hello(HelloInput $input): WorkflowHandle
+    /**
+     * @return OperationStartResult<HelloOutput>
+     */
+    public function hello(NexusClient $client, HelloInput $input): OperationStartResult
     {
-        return WorkflowHandle::fromWorkflowMethod(
+        return $client->startWorkflow(
             MockHelloHandlerWorkflowImpl::class,
             WorkflowOptions::new()->withWorkflowId(Nexus::getStartDetails()->requestId),
             $input,

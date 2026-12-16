@@ -3,9 +3,13 @@
 A caller workflow in `my-caller-namespace` invokes operations on a Nexus
 service hosted by a handler worker in `my-target-namespace`. Two operations:
 
-- `echo` — synchronous (`#[Operation]`)
-- `hello` — async, `WorkflowRunOperation`, starts `HelloHandlerWorkflow`
-  server-side (`#[AsyncOperation(resultType: HelloOutput::class)]`)
+- `echo` — synchronous
+- `hello` — async, starts `HelloHandlerWorkflow` server-side with
+  `NexusClient::startWorkflow()`
+
+The contract is the `SampleNexusService` interface (`#[Service]`). The
+`SampleNexusServiceImpl` class serves it (`#[ServiceHandler(SampleNexusService::class)]`).
+The worker compares the two at registration.
 
 Two caller workflows:
 

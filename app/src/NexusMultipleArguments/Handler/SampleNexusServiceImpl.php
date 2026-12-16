@@ -5,16 +5,20 @@ declare(strict_types=1);
 namespace Temporal\Samples\NexusMultipleArguments\Handler;
 
 use Temporal\Client\WorkflowOptions;
+use Temporal\Nexus\Attribute\ServiceHandler;
+use Temporal\Nexus\Handler\OperationStartResult;
 use Temporal\Nexus\Nexus;
-use Temporal\Nexus\WorkflowHandle;
+use Temporal\Nexus\NexusClient;
 use Temporal\Samples\Nexus\Handler\EchoClient;
 use Temporal\Samples\Nexus\Handler\EchoClientImpl;
 use Temporal\Samples\Nexus\Service\EchoInput;
 use Temporal\Samples\Nexus\Service\EchoOutput;
 use Temporal\Samples\Nexus\Service\HelloInput;
+use Temporal\Samples\Nexus\Service\HelloOutput;
 use Temporal\Samples\Nexus\Service\SampleNexusService;
 
-final class SampleNexusServiceImpl implements SampleNexusService
+#[ServiceHandler(SampleNexusService::class)]
+final class SampleNexusServiceImpl
 {
     private EchoClient $echoClient;
 
@@ -28,9 +32,12 @@ final class SampleNexusServiceImpl implements SampleNexusService
         return $this->echoClient->echo($input);
     }
 
-    public function hello(HelloInput $input): WorkflowHandle
+    /**
+     * @return OperationStartResult<HelloOutput>
+     */
+    public function hello(NexusClient $client, HelloInput $input): OperationStartResult
     {
-        return WorkflowHandle::fromWorkflowMethod(
+        return $client->startWorkflow(
             HelloHandlerWorkflow::class,
             WorkflowOptions::new()->withWorkflowId(Nexus::getStartDetails()->requestId),
             $input->name,

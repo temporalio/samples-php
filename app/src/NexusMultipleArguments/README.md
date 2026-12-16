@@ -5,7 +5,7 @@ backing handler workflow takes **two positional arguments** instead of one
 `HelloInput` DTO. The unpack happens in the service implementation: when the
 operation receives a `HelloInput`, it passes `$input->name` and
 `$input->language` as separate arguments to the workflow via
-`WorkflowHandle::fromWorkflowMethod(class, options, ...$args)`.
+`NexusClient::startWorkflow(class, options, ...$args)`.
 
 Useful when the Nexus contract DTO and the underlying workflow signature
 have to evolve independently — e.g. the workflow already exists with a
@@ -86,10 +86,10 @@ interface HelloHandlerWorkflow
 ```
 
 `Handler/SampleNexusServiceImpl.php::hello()` — unpacks `HelloInput` when
-building the `WorkflowHandle`:
+starting the workflow:
 
 ```php
-return WorkflowHandle::fromWorkflowMethod(
+return $client->startWorkflow(
     HelloHandlerWorkflow::class,
     WorkflowOptions::new()->withWorkflowId(Nexus::getStartDetails()->requestId),
     $input->name,        // ← positional
@@ -100,14 +100,14 @@ return WorkflowHandle::fromWorkflowMethod(
 Compare with the basic sample, which passes the whole DTO:
 
 ```php
-return WorkflowHandle::fromWorkflowMethod(
+return $client->startWorkflow(
     HelloHandlerWorkflow::class,
     WorkflowOptions::new()->withWorkflowId(Nexus::getStartDetails()->requestId),
     $input,                  // ← whole DTO, single arg
 );
 ```
 
-The Nexus operation contract (`SampleNexusService::hello(HelloInput): WorkflowHandle`)
+The Nexus operation contract (`SampleNexusService::hello(HelloInput): HelloOutput`)
 and the caller workflows are unchanged.
 
 ## Constants

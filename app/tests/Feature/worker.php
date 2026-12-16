@@ -125,14 +125,14 @@ $workerFactory->newWorker(taskQueue: MultipleArgumentsTest::TASK_QUEUE)
 // owns start (sync fast-path or async with its own token) and cancel.
 $workerFactory->newWorker(taskQueue: ManualOperationTest::TASK_QUEUE)
     ->registerWorkflowTypes(\Temporal\Samples\NexusManualOperation\Caller\JobCallerWorkflowImpl::class)
-    ->registerNexusServiceImplementation(new \Temporal\Samples\NexusManualOperation\Handler\SampleNexusService());
+    ->registerNexusServiceImplementation(new \Temporal\Samples\NexusManualOperation\Handler\SampleNexusServiceImpl());
 
 // Scenario 8: same manual-operation caller, but the external job backend
 // rejects the async submit so the caller must surface the start failure.
 $workerFactory->newWorker(taskQueue: ManualOperationStartFailureTest::TASK_QUEUE)
     ->registerWorkflowTypes(\Temporal\Samples\NexusManualOperation\Caller\JobCallerWorkflowImpl::class)
     ->registerNexusServiceImplementation(
-        new \Temporal\Samples\NexusManualOperation\Handler\SampleNexusService(new FailingJobClient()),
+        new \Temporal\Samples\NexusManualOperation\Handler\SampleNexusServiceImpl(new FailingJobClient()),
     );
 
 $workerFactory->run();

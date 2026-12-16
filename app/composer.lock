@@ -5213,12 +5213,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/temporalio/sdk-php.git",
-                "reference": "f3c2d7b0b5b2c48b0778b0cf64881ee99461c189"
+                "reference": "c55b5593b088dbdbf0acd4b4bf70950c23924f0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/f3c2d7b0b5b2c48b0778b0cf64881ee99461c189",
-                "reference": "f3c2d7b0b5b2c48b0778b0cf64881ee99461c189",
+                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/c55b5593b088dbdbf0acd4b4bf70950c23924f0d",
+                "reference": "c55b5593b088dbdbf0acd4b4bf70950c23924f0d",
                 "shasum": ""
             },
             "require": {
@@ -5242,7 +5242,7 @@
                 "roadrunner/worker": "^3.8.2",
                 "spiral/attributes": "^3.1.8",
                 "symfony/filesystem": "^6.4.50 || ^7.0 || ^8.0",
-                "symfony/http-client": "^6.4.51 || ^7.0 || ^8.0",
+                "symfony/http-client": "^6.4.53 || ^7.0 || ^8.0",
                 "symfony/polyfill-php83": "^1.31.0",
                 "symfony/process": "^6.4.33 || ^7.0 || ^8.0"
             },
@@ -5388,7 +5388,7 @@
                 "issues": "https://github.com/temporalio/sdk-php/issues",
                 "source": "https://github.com/temporalio/sdk-php"
             },
-            "time": "2026-12-16T13:25:11+00:00"
+            "time": "2026-12-16T14:06:39+00:00"
         },
         {
             "name": "yiisoft/injector",
