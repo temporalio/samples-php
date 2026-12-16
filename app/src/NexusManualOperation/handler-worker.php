@@ -9,6 +9,9 @@
 
 declare(strict_types=1);
 
+use Temporal\Client\ClientOptions;
+use Temporal\Client\GRPC\ServiceClient;
+use Temporal\Client\WorkflowClient;
 use Temporal\Samples\NexusManualOperation\Handler\HandlerWorker;
 use Temporal\Samples\NexusManualOperation\Handler\SampleNexusServiceImpl;
 use Temporal\WorkerFactory;
@@ -16,7 +19,17 @@ use Temporal\WorkerFactory;
 ini_set('display_errors', 'stderr');
 include "../../vendor/autoload.php";
 
-$factory = WorkerFactory::create();
+$address = \getenv('TEMPORAL_ADDRESS')
+    ?: \getenv('TEMPORAL_CLI_ADDRESS')
+    ?: ((\getenv('TEMPORAL_HOST') ?: '127.0.0.1') . ':' . (\getenv('TEMPORAL_PORT') ?: '7233'));
+$namespace = \getenv('TEMPORAL_NAMESPACE') ?: 'my-target-namespace';
+
+$workflowClient = WorkflowClient::create(
+    ServiceClient::create($address),
+    (new ClientOptions())->withNamespace($namespace),
+);
+
+$factory = WorkerFactory::create(client: $workflowClient);
 
 $worker = $factory->newWorker(HandlerWorker::TASK_QUEUE);
 $worker->registerNexusServiceImplementation(new SampleNexusServiceImpl());
