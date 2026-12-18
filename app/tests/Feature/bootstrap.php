@@ -12,9 +12,20 @@ $environment = Environment::create();
 
 $sysInfo = \Temporal\Testing\SystemInfo::detect();
 
+// Nexus needs the full Temporal server; the time-skipping test server
+// shipped via `startTemporalTestServer()` doesn't expose the Nexus APIs.
+// Mirrors what sdk-php's acceptance harness does in TemporalStarter.
+$httpPort = getenv('TEMPORAL_HTTP_PORT') ?: '7246';
+
 $environment->startTemporalServer(
-    parameters: ['--dynamic-config-value', 'frontend.activityAPIsEnabled=true'],
+    parameters: [
+        '--http-port', $httpPort,
+        '--dynamic-config-value', 'frontend.activityAPIsEnabled=true',
+    ],
 );
+// rr's `-c` is resolved relative to its `-w` workdir, while
+// Environment::startRoadRunner's internal readiness check (`rr workers -c …`)
+// runs from PHP's cwd. They need different paths.
 $environment->startRoadRunner(
     rrCommand: [$sysInfo->rrExecutable, 'serve', '-c', '.rr.test.yaml', '-w', 'tests/Feature'],
     commandTimeout: 5,

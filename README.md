@@ -89,7 +89,7 @@ Run the following command to download the necessary binaries:
 composer get:binaries
 ```
 
-Note: If installing RoadRunner manually, use the 2025.1 release series required by the SDK version in the committed lockfile, as specified in `app/dload.xml`.
+Note: If installing RoadRunner manually, use the 3.x release series (3.3 or later) required by the SDK version in the committed lockfile, as specified in `app/dload.xml`.
 
 Note: Check the [Quick install guide](https://docs.temporal.io/docs/server/quick-install) to install Temporal Server manually.
 

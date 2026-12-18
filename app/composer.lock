@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3a870ecf469736a2c6a2a497c3c85508",
+    "content-hash": "e5ae06b566549fc5e21f0e857b3edd25",
     "packages": [
         {
             "name": "brick/math",
@@ -781,16 +781,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.15.1",
+            "version": "3.15.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "ce0e5636fae7d1e99856eb70cae4c719a284aa08"
+                "reference": "43b160763c066ffa86450b215fde6253e5c866b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/ce0e5636fae7d1e99856eb70cae4c719a284aa08",
-                "reference": "ce0e5636fae7d1e99856eb70cae4c719a284aa08",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/43b160763c066ffa86450b215fde6253e5c866b1",
+                "reference": "43b160763c066ffa86450b215fde6253e5c866b1",
                 "shasum": ""
             },
             "require": {
@@ -809,13 +809,13 @@
             "require-dev": {
                 "doctrine/dbal": "^3.6.3 || ^4.0",
                 "doctrine/orm": "^2.15.2 || ^3.0",
-                "friendsofphp/php-cs-fixer": "^v3.87.1",
-                "kylekatarnls/multi-tester": "^2.5.3",
-                "phpmd/phpmd": "^3.0@dev",
+                "friendsofphp/php-cs-fixer": "^3.95.32",
+                "kylekatarnls/multi-tester": "^2.6.1",
+                "phpmd/phpmd": "^3.0.0",
                 "phpstan/extension-installer": "^1.4.3",
-                "phpstan/phpstan": "^2.1.22",
-                "phpunit/phpunit": "^10.5.53",
-                "squizlabs/php_codesniffer": "^3.13.4 || ^4.0.0"
+                "phpstan/phpstan": "^2.3.7",
+                "phpunit/phpunit": "^10.5.67",
+                "squizlabs/php_codesniffer": "^4.0.4"
             },
             "bin": [
                 "bin/carbon"
@@ -883,7 +883,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-25T14:32:48+00:00"
+            "time": "2026-12-02T10:25:43+00:00"
         },
         {
             "name": "nyholm/psr7",
@@ -5205,16 +5205,16 @@
         },
         {
             "name": "temporal/sdk",
-            "version": "v2.21",
+            "version": "dev-nexus-new",
             "source": {
                 "type": "git",
                 "url": "https://github.com/temporalio/sdk-php.git",
-                "reference": "d86f4b0779ef56ef3ef83dbd6ba49371f5793a62"
+                "reference": "90e49bd3db43e286b54dc2b603a8c6d9c32fa78b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/d86f4b0779ef56ef3ef83dbd6ba49371f5793a62",
-                "reference": "d86f4b0779ef56ef3ef83dbd6ba49371f5793a62",
+                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/90e49bd3db43e286b54dc2b603a8c6d9c32fa78b",
+                "reference": "90e49bd3db43e286b54dc2b603a8c6d9c32fa78b",
                 "shasum": ""
             },
             "require": {
@@ -5225,7 +5225,7 @@
                 "grpc/grpc": "^1.84.1",
                 "internal/destroy": "^1.0",
                 "internal/promise": "^3.4",
-                "nesbot/carbon": "^3.8.4",
+                "nesbot/carbon": "^3.15.2",
                 "php": ">=8.2",
                 "psr/log": "^2.0 || ^3.0.2",
                 "ramsey/uuid": "^4.7.6",
@@ -5238,7 +5238,7 @@
                 "roadrunner/worker": "^3.8.2",
                 "spiral/attributes": "^3.1.8",
                 "symfony/filesystem": "^6.4.50 || ^7.0 || ^8.0",
-                "symfony/http-client": "^6.4.51 || ^7.0 || ^8.0",
+                "symfony/http-client": "^6.4.53 || ^7.0 || ^8.0",
                 "symfony/polyfill-php83": "^1.31.0",
                 "symfony/process": "^6.4.33 || ^7.0 || ^8.0"
             },
@@ -5267,6 +5267,7 @@
                 "ext-grpc": "For Client calls",
                 "ext-protobuf": "For better performance",
                 "internal/toml": "To load TOML config files",
+                "llm/skills": "To install the Temporal developer skill for AI coding agents",
                 "roadrunner/psr-logger": "RoadRunner PSR-3 logger integration"
             },
             "type": "library",
@@ -5281,23 +5282,87 @@
                 },
                 "patches": {
                     "phpunit/phpunit": {
-                        "Make runTest protected": "patches/phpunit-run-test-protected.patch",
-                        "Improve assertInstanceOf error message": "patches/phpunit-instance-of.patch"
+                        "Improve assertInstanceOf error message": "patches/phpunit-instance-of.patch",
+                        "Make runTest protected": "patches/phpunit-run-test-protected.patch"
                     }
                 }
             },
             "autoload": {
+                "psr-4": {
+                    "Temporal\\Api\\Testservice\\": "testing/api/testservice/Temporal/Api/Testservice",
+                    "GPBMetadata\\Temporal\\Api\\Testservice\\": "testing/api/testservice/GPBMetadata/Temporal/Api/Testservice",
+                    "Temporal\\Testing\\": "testing/src",
+                    "Temporal\\": "src"
+                },
                 "files": [
                     "src/include.php"
-                ],
+                ]
+            },
+            "autoload-dev": {
                 "psr-4": {
-                    "Temporal\\": "src",
-                    "Temporal\\Testing\\": "testing/src",
-                    "Temporal\\Api\\Testservice\\": "testing/api/testservice/Temporal/Api/Testservice",
-                    "GPBMetadata\\Temporal\\Api\\Testservice\\": "testing/api/testservice/GPBMetadata/Temporal/Api/Testservice"
+                    "Temporal\\Tests\\Acceptance\\App\\": "tests/Acceptance/App",
+                    "Temporal\\Tests\\Interceptor\\": "tests/Fixtures/src/Interceptor",
+                    "Temporal\\Tests\\Workflow\\": "tests/Fixtures/src/Workflow",
+                    "Temporal\\Tests\\Activity\\": "tests/Fixtures/src/Activity",
+                    "Temporal\\Tests\\DTO\\": "tests/Fixtures/src/DTO",
+                    "Temporal\\Tests\\Proto\\": "tests/Fixtures/src/Proto",
+                    "Temporal\\Tests\\": "tests"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "get:binaries": [
+                    "dload get --no-interaction -vv",
+                    "Temporal\\Worker\\Transport\\RoadRunnerVersionChecker::postUpdate"
+                ],
+                "cs:diff": [
+                    "php-cs-fixer fix --dry-run -v --diff --show-progress dots"
+                ],
+                "cs:fix": [
+                    "php-cs-fixer fix -v"
+                ],
+                "psalm": [
+                    "psalm"
+                ],
+                "psalm:baseline": [
+                    "psalm --set-baseline=psalm-baseline.xml"
+                ],
+                "bench": [
+                    "phpbench run --report=aggregate"
+                ],
+                "test:unit": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=Unit --color=always --testdox"
+                ],
+                "test:func": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=Functional --color=always --testdox"
+                ],
+                "test:func-timeskip": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=Functional-TimeSkipping --color=always --testdox"
+                ],
+                "test:arch": [
+                    "phpunit --testsuite=Arch --color=always --testdox"
+                ],
+                "test:accept": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=Acceptance --color=always --testdox"
+                ],
+                "test:accept-slow": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=\"Acceptance-Slow\" --color=always --testdox"
+                ],
+                "test:accept-fast": [
+                    "tests/runner.php vendor/bin/phpunit --testsuite=\"Acceptance-Fast\" --color=always --testdox"
+                ],
+                "transcripts:last": [
+                    "php tests/Acceptance/transcript-merge.php"
+                ],
+                "transcripts:list": [
+                    "php tests/Acceptance/transcript-merge.php --list"
+                ],
+                "transcripts:merge": [
+                    "php tests/Acceptance/transcript-merge.php"
+                ],
+                "transcripts:clean": [
+                    "rm -rf runtime/tests/transcripts/*"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -5314,12 +5379,12 @@
                 "workflow"
             ],
             "support": {
-                "docs": "https://docs.temporal.io",
                 "forum": "https://community.temporal.io",
+                "docs": "https://docs.temporal.io",
                 "issues": "https://github.com/temporalio/sdk-php/issues",
                 "source": "https://github.com/temporalio/sdk-php"
             },
-            "time": "2026-12-02T14:30:27+00:00"
+            "time": "2026-12-18T08:34:06+00:00"
         },
         {
             "name": "yiisoft/injector",
@@ -5871,6 +5936,70 @@
                 "source": "https://github.com/php-http/message/tree/1.16.2"
             },
             "time": "2024-10-02T11:34:13+00:00"
+        },
+        {
+            "name": "phpstan/phpstan",
+            "version": "2.4.0",
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4|^8.0"
+            },
+            "conflict": {
+                "phpstan/phpstan-shim": "*"
+            },
+            "bin": [
+                "phpstan",
+                "phpstan.phar"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ondřej Mirtes"
+                },
+                {
+                    "name": "Markus Staab"
+                },
+                {
+                    "name": "Vincent Langlet"
+                }
+            ],
+            "description": "PHPStan - PHP Static Analysis Tool",
+            "keywords": [
+                "dev",
+                "static analysis"
+            ],
+            "support": {
+                "docs": "https://phpstan.org/user-guide/getting-started",
+                "forum": "https://github.com/phpstan/phpstan/discussions",
+                "issues": "https://github.com/phpstan/phpstan/issues",
+                "security": "https://github.com/phpstan/phpstan/security/policy",
+                "source": "https://github.com/phpstan/phpstan-src"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/ondrejmirtes",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/phpstan",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-04T09:27:29+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -7393,12 +7522,21 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "temporal/sdk",
+            "version": "dev-nexus-new",
+            "alias": "2.21.0",
+            "alias_normalized": "2.21.0.0"
+        }
+    ],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "temporal/sdk": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
