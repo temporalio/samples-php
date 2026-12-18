@@ -5209,12 +5209,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/temporalio/sdk-php.git",
-                "reference": "79ad1bf4055a9ea63976fc08c199e398a2c1e8fa"
+                "reference": "90e49bd3db43e286b54dc2b603a8c6d9c32fa78b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/79ad1bf4055a9ea63976fc08c199e398a2c1e8fa",
-                "reference": "79ad1bf4055a9ea63976fc08c199e398a2c1e8fa",
+                "url": "https://api.github.com/repos/temporalio/sdk-php/zipball/90e49bd3db43e286b54dc2b603a8c6d9c32fa78b",
+                "reference": "90e49bd3db43e286b54dc2b603a8c6d9c32fa78b",
                 "shasum": ""
             },
             "require": {
@@ -5384,7 +5384,7 @@
                 "issues": "https://github.com/temporalio/sdk-php/issues",
                 "source": "https://github.com/temporalio/sdk-php"
             },
-            "time": "2026-12-16T15:16:48+00:00"
+            "time": "2026-12-18T08:34:06+00:00"
         },
         {
             "name": "yiisoft/injector",
@@ -7538,5 +7538,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
