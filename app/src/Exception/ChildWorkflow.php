@@ -36,6 +36,6 @@ class ChildWorkflow
         string $greeting,
         string $name
     ) {
-        return yield $this->greetingActivity->fail($greeting, $name);
+        return $this->greetingActivity->fail($greeting, $name);
     }
 }

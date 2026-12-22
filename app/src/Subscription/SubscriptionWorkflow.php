@@ -34,30 +34,30 @@ class SubscriptionWorkflow implements SubscriptionWorkflowInterface
 
     public function subscribe(string $userID)
     {
-        yield $this->account->sendWelcomeEmail($userID);
+        $this->account->sendWelcomeEmail($userID);
 
         try {
             $trialPeriod = true;
             while (true) {
                 // Lower period duration to observe workflow behaviour
-                yield Workflow::timer(CarbonInterval::days(30));
+                Workflow::timer(CarbonInterval::days(30));
 
                 if ($trialPeriod) {
-                    yield $this->account->sendEndOfTrialEmail($userID);
+                    $this->account->sendEndOfTrialEmail($userID);
                     $trialPeriod = false;
                     continue;
                 }
 
-                yield $this->account->chargeMonthlyFee($userID);
-                yield $this->account->sendMonthlyChargeEmail($userID);
+                $this->account->chargeMonthlyFee($userID);
+                $this->account->sendMonthlyChargeEmail($userID);
             }
         } catch (CanceledFailure $e) {
-            yield Workflow::asyncDetached(
+            Workflow::asyncDetached(
                 function () use ($userID) {
-                    yield $this->account->processSubscriptionCancellation($userID);
-                    yield $this->account->sendSorryToSeeYouGoEmail($userID);
+                    $this->account->processSubscriptionCancellation($userID);
+                    $this->account->sendSorryToSeeYouGoEmail($userID);
                 }
-            );
+            )->await();
         }
     }
 }

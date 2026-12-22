@@ -40,7 +40,7 @@ class UpdatableTimer
             $sleepInterval = $this->wakeUpTime - Workflow::now()->getTimestamp();
             $this->log('going to sleep for %s seconds', $sleepInterval);
 
-            if (!yield Workflow::awaitWithTimeout($sleepInterval, fn() => $this->wakeUpTimeUpdated)) {
+            if (!Workflow::awaitWithTimeout($sleepInterval, fn() => $this->wakeUpTimeUpdated)) {
                 break;
             }
         }

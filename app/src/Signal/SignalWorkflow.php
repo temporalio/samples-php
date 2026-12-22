@@ -26,7 +26,7 @@ class SignalWorkflow implements SignalWorkflowInterface
     {
         $result = [];
         while (true) {
-            yield Workflow::await(fn() => $this->input !== [] || $this->exit);
+            Workflow::await(fn() => $this->input !== [] || $this->exit);
             if ($this->input === [] && $this->exit) {
                 return $result;
             }

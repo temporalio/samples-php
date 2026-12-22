@@ -42,14 +42,14 @@ class TestActivityAttributesInterceptor
     public function execute()
     {
         // Sleep for 1 second.
-        yield $this->sleeper->sleep(1);
+        $this->sleeper->sleep(1);
 
         /**
          * Sleep for 7 seconds. Should fail if the {@see ActivityAttributesInterceptor} is working because there
          * is {@see StartToCloseTimeout} attribute on the {@see Sleeper} class with 5-seconds timeout.
          */
         try {
-            yield $this->sleeper->sleep(7);
+            $this->sleeper->sleep(7);
             throw new ApplicationFailure("ActivityAttributesInterceptor doesn't work on the class", 'TEST', true);
         } catch (ActivityFailure) {
             // OK
@@ -61,7 +61,7 @@ class TestActivityAttributesInterceptor
          * is {@see StartToCloseTimeout} attribute on the {@see Sleeper::sleep2()} method with 2-seconds timeout.
          */
         try {
-            yield $this->sleeper->sleep2(3);
+            $this->sleeper->sleep2(3);
             throw new ApplicationFailure("ActivityAttributesInterceptor doesn't work on the method", 'TEST', true);
         } catch (ActivityFailure) {
             // OK

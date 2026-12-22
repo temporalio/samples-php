@@ -32,6 +32,6 @@ class ChildWorkflow implements ChildWorkflowInterface
 
     public function execute(int $amount)
     {
-        return yield $this->activity->execute($amount);
+        return $this->activity->execute($amount);
     }
 }

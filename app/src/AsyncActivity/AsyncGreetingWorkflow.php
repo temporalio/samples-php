@@ -37,12 +37,12 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
         );
     }
 
-    public function greet(string $name): \Generator
+    public function greet(string $name)
     {
-        // Calling the activity method returns Promise which can be resolved later using yield keyword.
-        $hello = $this->greetingActivity->composeGreeting('Hello', $name);
-        $bye = $this->greetingActivity->composeGreeting('Bye', $name);
+        // Workflow::async starts the activity call and returns a scope which can be awaited later.
+        $hello = Workflow::async(fn() => $this->greetingActivity->composeGreeting('Hello', $name));
+        $bye = Workflow::async(fn() => $this->greetingActivity->composeGreeting('Bye', $name));
 
-        return (yield $hello) . "\n" . (yield $bye);
+        return $hello->await() . "\n" . $bye->await();
     }
 }

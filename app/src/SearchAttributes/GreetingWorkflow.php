@@ -39,6 +39,6 @@ class GreetingWorkflow implements GreetingWorkflowInterface
             ]
         );
 
-        return yield $this->greetingsActivity->composeGreeting('Hello', $name);
+        return $this->greetingsActivity->composeGreeting('Hello', $name);
     }
 }
