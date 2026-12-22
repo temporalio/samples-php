@@ -57,8 +57,8 @@ class PeriodicWorkflow implements PeriodicWorkflowInterface
             $count++;
 
             // To ensure randomization determinism
-            $delayMillis = yield Workflow::sideEffect(fn() => random_int(10, 10000));
-            yield $this->greetingActivity->greet(
+            $delayMillis = Workflow::sideEffect(fn() => random_int(10, 10000));
+            $this->greetingActivity->greet(
                 sprintf('Hello %s! Sleeping for %s milliseconds.', $name, $delayMillis)
             );
 
@@ -66,7 +66,7 @@ class PeriodicWorkflow implements PeriodicWorkflowInterface
                 $this->logger->info(sprintf('Count so far %s', $count));
             }
 
-            yield Workflow::timer(CarbonInterval::milliseconds($delayMillis));
+            Workflow::timer(CarbonInterval::milliseconds($delayMillis));
         }
 
         // Current workflow run stops executing after this call.

@@ -40,14 +40,14 @@ class TripBookingWorkflow implements TripBookingWorkflowInterface
         $saga->setParallelCompensation(true);
 
         try {
-            $carReservationID = yield $this->activities->reserveCar($name);
-            $saga->addCompensation(fn() => yield $this->activities->cancelCar($carReservationID, $name));
+            $carReservationID = $this->activities->reserveCar($name);
+            $saga->addCompensation(fn() => $this->activities->cancelCar($carReservationID, $name));
 
-            $hotelReservationID = yield $this->activities->bookHotel($name);
-            $saga->addCompensation(fn() => yield $this->activities->cancelHotel($hotelReservationID, $name));
+            $hotelReservationID = $this->activities->bookHotel($name);
+            $saga->addCompensation(fn() => $this->activities->cancelHotel($hotelReservationID, $name));
 
-            $flightReservationID = yield $this->activities->bookFlight($name);
-            $saga->addCompensation(fn() => yield $this->activities->cancelFlight($flightReservationID, $name));
+            $flightReservationID = $this->activities->bookFlight($name);
+            $saga->addCompensation(fn() => $this->activities->cancelFlight($flightReservationID, $name));
 
             return [
                 'car' => $carReservationID,
@@ -55,7 +55,7 @@ class TripBookingWorkflow implements TripBookingWorkflowInterface
                 'flight' => $flightReservationID
             ];
         } catch (\Throwable $e) {
-            yield $saga->compensate();
+            $saga->compensate();
             throw $e;
         }
     }

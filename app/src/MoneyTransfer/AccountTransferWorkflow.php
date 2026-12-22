@@ -33,7 +33,7 @@ class AccountTransferWorkflow implements AccountTransferWorkflowInterface
 
     public function transfer(string $fromAccountId, string $toAccountId, string $referenceId, int $amountCents)
     {
-        yield $this->account->withdraw($fromAccountId, $referenceId, $amountCents);
-        yield $this->account->deposit($toAccountId, $referenceId, $amountCents);
+        $this->account->withdraw($fromAccountId, $referenceId, $amountCents);
+        $this->account->deposit($toAccountId, $referenceId, $amountCents);
     }
 }

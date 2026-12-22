@@ -32,15 +32,15 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
         );
     }
 
-    public function greet(string $name): \Generator
+    public function greet(string $name)
     {
-        // Workflow::async runs it's activities and child workflows in a separate coroutine. Use keyword yield to merge
+        // Workflow::async runs it's activities and child workflows in a separate coroutine. Use await() to merge
         // it back to parent process.
 
         $first = Workflow::async(
             function () use ($name) {
-                $hello = yield $this->greetingActivity->composeGreeting('Hello', $name);
-                $bye = yield $this->greetingActivity->composeGreeting('Bye', $name);
+                $hello = $this->greetingActivity->composeGreeting('Hello', $name);
+                $bye = $this->greetingActivity->composeGreeting('Bye', $name);
 
                 return $hello . '; ' . $bye;
             }
@@ -48,13 +48,13 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
 
         $second = Workflow::async(
             function () use ($name) {
-                $hello = yield $this->greetingActivity->composeGreeting('Hola', $name);
-                $bye = yield $this->greetingActivity->composeGreeting('Chao', $name);
+                $hello = $this->greetingActivity->composeGreeting('Hola', $name);
+                $bye = $this->greetingActivity->composeGreeting('Chao', $name);
 
                 return $hello . '; ' . $bye;
             }
         );
 
-        return (yield $first) . "\n" . (yield $second);
+        return $first->await() . "\n" . $second->await();
     }
 }

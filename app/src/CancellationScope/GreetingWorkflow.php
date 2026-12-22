@@ -17,7 +17,6 @@ use Temporal\Activity\ActivityCancellationType;
 use Temporal\Activity\ActivityOptions;
 use Temporal\Exception\Failure\ActivityFailure;
 use Temporal\Exception\Failure\CanceledFailure;
-use Temporal\Promise;
 use Temporal\Workflow;
 
 /**
@@ -33,20 +32,16 @@ use Temporal\Workflow;
  */
 class GreetingWorkflow implements GreetingWorkflowInterface
 {
-    /** @var GreetingActivityInterface */
-    private $greetingActivity;
+    private ActivityOptions $greetingActivityOptions;
 
     private array $messages = ["Hello", "Bye", "Hola", "Привет", "Oi", "Hallo"];
 
     public function __construct()
     {
-        $this->greetingActivity = Workflow::newActivityStub(
-            GreetingActivityInterface::class,
-            ActivityOptions::new()
-                ->withHeartbeatTimeout(6)
-                ->withScheduleToCloseTimeout(CarbonInterval::seconds(100))
-                ->withCancellationType(ActivityCancellationType::WAIT_CANCELLATION_COMPLETED)
-        );
+        $this->greetingActivityOptions = ActivityOptions::new()
+            ->withHeartbeatTimeout(6)
+            ->withScheduleToCloseTimeout(CarbonInterval::seconds(100))
+            ->withCancellationType(ActivityCancellationType::WAIT_CANCELLATION_COMPLETED);
     }
 
     public function greet(string $name)
@@ -56,13 +51,18 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         $scope = Workflow::async(
             function () use ($name, &$results) {
                 foreach ($this->messages as $i => $msg) {
-                    $results[] = $this->greetingActivity->composeGreeting($msg, $name);
+                    $results[] = Workflow::getCurrentContext()->executeActivity(
+                        'CancellationScope.ComposeGreeting',
+                        [$msg, $name],
+                        $this->greetingActivityOptions,
+                        'string',
+                    );
                 }
             }
         );
 
         // Wait for at least one activity to complete
-        yield Promise::any($results);
+        Workflow::any($results);
 
         // Cancel all remaining activities
         $scope->cancel();
@@ -72,7 +72,7 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         // Wait for all activities to complete ignoring cancellations
         foreach ($results as $promise) {
             try {
-                $values[] = yield $promise;
+                $values[] = Workflow::await($promise);
             } catch (ActivityFailure $e) {
                 if (!$e->getPrevious() instanceof CanceledFailure) {
                     throw $e;

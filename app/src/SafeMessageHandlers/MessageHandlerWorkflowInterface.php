@@ -37,7 +37,7 @@ interface MessageHandlerWorkflowInterface
      * to wait for nodes to be unassigned before reassigning them.
      */
     #[Workflow\UpdateMethod('delete_job')]
-    public function deleteJob(ClusterManagerDeleteJobInput $input): \Generator;
+    public function deleteJob(ClusterManagerDeleteJobInput $input);
 
     #[Workflow\QueryMethod('get_state')]
     public function getState(): ClusterManagerState;

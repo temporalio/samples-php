@@ -13,5 +13,5 @@ interface GreetingWorkflowInterface
     #[WorkflowMethod(name: 'InfrequentPolling.greet')]
     public function greet(
         string $name
-    ): \Generator;
+    );
 }
