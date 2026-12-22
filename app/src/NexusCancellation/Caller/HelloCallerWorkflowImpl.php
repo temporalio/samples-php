@@ -7,50 +7,51 @@ namespace Temporal\Samples\NexusCancellation\Caller;
 use Carbon\CarbonInterval;
 use Temporal\Exception\Failure\CanceledFailure;
 use Temporal\Exception\Failure\NexusOperationFailure;
-use Temporal\Internal\Workflow\NexusServiceProxy;
-use Temporal\Promise;
 use Temporal\Samples\Nexus\Service\HelloInput;
 use Temporal\Samples\Nexus\Service\HelloOutput;
 use Temporal\Samples\Nexus\Service\Language;
-use Temporal\Samples\Nexus\Service\SampleNexusService;
 use Temporal\Workflow;
 use Temporal\Workflow\NexusOperationCancellationType;
 use Temporal\Workflow\NexusOperationOptions;
+use Temporal\Workflow\NexusServiceStubInterface;
 
 class HelloCallerWorkflowImpl implements HelloCallerWorkflow
 {
-    /** @var NexusServiceProxy<SampleNexusService> */
-    private object $sampleNexusService;
+    private NexusServiceStubInterface $sampleNexusService;
 
     public function __construct()
     {
-        $this->sampleNexusService = Workflow::newNexusServiceStub(
-            SampleNexusService::class,
+        $this->sampleNexusService = Workflow::newUntypedNexusServiceStub(
             NexusOperationOptions::new()
                 ->withEndpoint(CallerWorker::ENDPOINT_NAME)
+                ->withService('SampleNexusService')
                 ->withScheduleToCloseTimeout(CarbonInterval::seconds(10))
                 ->withCancellationType(NexusOperationCancellationType::WaitRequested),
         );
     }
 
-    public function hello(string $message): \Generator
+    public function hello(string $message)
     {
         $promises = [];
 
         $scope = Workflow::async(function () use ($message, &$promises): void {
             foreach (Language::cases() as $language) {
-                $promises[] = $this->sampleNexusService->hello(new HelloInput($message, $language));
+                $promises[] = $this->sampleNexusService->executeAsync(
+                    'hello',
+                    [new HelloInput($message, $language)],
+                    HelloOutput::class,
+                );
             }
         });
 
         /** @var HelloOutput $first */
-        $first = yield Promise::any($promises);
+        $first = Workflow::any($promises);
 
         $scope->cancel();
 
         foreach ($promises as $promise) {
             try {
-                yield $promise;
+                Workflow::await($promise);
             } catch (CanceledFailure) {
             } catch (NexusOperationFailure $e) {
                 if (!$e->getPrevious() instanceof CanceledFailure) {

@@ -27,10 +27,10 @@ class EchoCallerWorkflowImpl implements EchoCallerWorkflow
         );
     }
 
-    public function echo(string $message): \Generator
+    public function echo(string $message)
     {
         /** @var EchoOutput $output */
-        $output = yield $this->sampleNexusService->echo(new EchoInput($message));
+        $output = $this->sampleNexusService->echo(new EchoInput($message));
         return $output->message;
     }
 }

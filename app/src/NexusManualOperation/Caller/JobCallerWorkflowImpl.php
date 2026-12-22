@@ -33,7 +33,7 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
     public function run(string $jobName)
     {
         /** @var NexusOperationHandle<JobResult> $handle */
-        $handle = yield $this->stub->start(
+        $handle = $this->stub->start(
             'startJob',
             [new JobInput($jobName, instant: true)],
             JobResult::class,
@@ -44,13 +44,13 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
         }
 
         /** @var JobResult $instantResult */
-        $instantResult = yield $handle->getResult();
+        $instantResult = $handle->getResult();
 
         $handle2 = null;
         $failure = null;
-        $scope = Workflow::async(function () use ($jobName, &$handle2, &$failure): \Generator {
+        $scope = Workflow::async(function () use ($jobName, &$handle2, &$failure) {
             try {
-                $handle2 = yield $this->stub->start(
+                $handle2 = $this->stub->start(
                     'startJob',
                     [new JobInput($jobName)],
                     JobResult::class,
@@ -60,10 +60,10 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
                 throw $e;
             }
 
-            yield $handle2->getResult();
+            $handle2->getResult();
         });
 
-        yield Workflow::await(function () use (&$handle2, &$failure): bool {
+        Workflow::await(function () use (&$handle2, &$failure): bool {
             return $handle2 !== null || $failure !== null;
         });
 
@@ -73,13 +73,13 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
 
         $token2 = $handle2->getOperationToken();
 
-        yield Workflow::timer(1);
+        Workflow::timer(1);
         $scope->cancel();
 
         $cancelled = false;
 
         try {
-            yield $scope;
+            $scope->await();
         } catch (CanceledFailure) {
             $cancelled = true;
         } catch (NexusOperationFailure $e) {
