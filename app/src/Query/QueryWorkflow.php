@@ -20,12 +20,12 @@ class QueryWorkflow implements QueryWorkflowInterface
 {
     private string $message = '';
 
-    public function createGreeting(string $name)
+    public function createGreeting(string $name): void
     {
         $this->message = sprintf('Hello, %s!', $name);
 
         // Always use Workflow::timer() instead of native sleep() and usleep() functions
-        yield Workflow::timer(CarbonInterval::seconds(2));
+        Workflow::timer(CarbonInterval::seconds(2));
 
         $this->message = sprintf('Bye, %s!', $name);
     }

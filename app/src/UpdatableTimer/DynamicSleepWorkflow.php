@@ -20,9 +20,9 @@ class DynamicSleepWorkflow implements DynamicSleepWorkflowInterface
         $this->timer = new UpdatableTimer();
     }
 
-    public function execute(int $wakeUpTime)
+    public function execute(int $wakeUpTime): void
     {
-        yield $this->timer->sleepUntil($wakeUpTime);
+        $this->timer->sleepUntil($wakeUpTime);
     }
 
     public function updateWakeUpTime(int $wakeUpTime): void

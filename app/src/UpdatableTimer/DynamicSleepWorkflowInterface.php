@@ -24,7 +24,7 @@ interface DynamicSleepWorkflowInterface
     #[WorkflowMethod]
     public function execute(
         int $wakeUpTime
-    );
+    ): void;
 
     #[SignalMethod]
     public function updateWakeUpTime(

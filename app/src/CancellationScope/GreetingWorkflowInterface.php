@@ -19,10 +19,10 @@ interface GreetingWorkflowInterface
 {
     /**
      * @param string $name
-     * @return string
+     * @return list<string>
      */
     #[WorkflowMethod(name: "CancellationScope.greet")]
     public function greet(
         string $name
-    );
+    ): array;
 }

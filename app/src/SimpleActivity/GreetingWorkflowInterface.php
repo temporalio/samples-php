@@ -20,11 +20,10 @@ interface GreetingWorkflowInterface
 {
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "SimpleActivity.greet")]
     public function greet(
         string $name
-    );
+    ): string;
 }
 // @@@SNIPEND

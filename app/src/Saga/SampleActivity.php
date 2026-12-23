@@ -23,12 +23,12 @@ class SampleActivity implements SampleActivityInterface
         $this->logger = new Logger();
     }
 
-    public function execute(int $amount)
+    public function execute(int $amount): void
     {
         $this->log('execute amount=%s', $amount);
     }
 
-    public function compensate(int $amount)
+    public function compensate(int $amount): void
     {
         $this->log('compensate amount=%s', $amount);
     }

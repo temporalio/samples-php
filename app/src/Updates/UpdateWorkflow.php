@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace Temporal\Samples\Updates;
 
 use Exception;
-use React\Promise\PromiseInterface;
 use Temporal\Samples\Updates\Zonk\Rules;
 use Temporal\Samples\Updates\Zonk\State;
 use Temporal\Samples\Updates\Zonk\Table;
@@ -28,18 +27,18 @@ class UpdateWorkflow implements UpdateWorkflowInterface
 {
     private State $state;
 
-    public function handle(int $maxTries = 3)
+    public function handle(int $maxTries = 3): State
     {
         $this->state = new State();
 
-        yield Workflow::await(fn() => $this->state->ended);
+        Workflow::await(fn() => $this->state->ended);
 
         return $this->state;
     }
 
-    public function roll()
+    public function roll(): State
     {
-        $this->state->dices = yield $this->state->dices->isEmpty()
+        $this->state->dices = $this->state->dices->isEmpty()
             ? $this->resetDices()
             : $this->rollDices();
 
@@ -58,7 +57,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         $this->state->canRoll or throw new \Exception('Invalid roll action');
     }
 
-    public function choose(array $colors)
+    public function choose(array $colors): State
     {
         // Take dices
         $dices = Rules::takeDices($this->state, $colors, true);
@@ -88,7 +87,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         Rules::calcDicesScore($dices);
     }
 
-    public function complete()
+    public function complete(): State
     {
         $this->state->ended = true;
         return $this->state;
@@ -99,10 +98,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         return $this->state;
     }
 
-    /**
-     * @return PromiseInterface<Table>
-     */
-    private function rollDices(): PromiseInterface
+    private function rollDices(): Table
     {
         $this->state->canRoll = false;
         // We have to use SideEffect here to make random actions in deterministic way
@@ -112,9 +108,8 @@ class UpdateWorkflow implements UpdateWorkflowInterface
 
     /**
      * Remove all dices from the table and create new ones
-     * @return PromiseInterface<Table>
      */
-    private function resetDices(): PromiseInterface
+    private function resetDices(): Table
     {
         $this->state->canRoll = false;
         // We have to use SideEffect here to make random actions in deterministic way

@@ -38,10 +38,10 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         );
     }
 
-    public function greet(string $name): \Generator
+    public function greet(string $name): string
     {
         // This is a blocking call that returns only after the activity has completed.
-        return yield $this->greetingActivity->composeGreeting('Hello', $name);
+        return $this->greetingActivity->composeGreeting('Hello', $name);
     }
 }
 // @@@SNIPEND

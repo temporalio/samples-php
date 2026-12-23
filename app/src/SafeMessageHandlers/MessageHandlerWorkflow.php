@@ -36,14 +36,14 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         $this->nodesLock = new Mutex();
     }
 
-    public function run(ClusterManagerInput $input)
+    public function run(ClusterManagerInput $input): ClusterManagerResult
     {
-        yield Workflow::await(fn() => $this->state->clusterStarted);
+        Workflow::await(fn() => $this->state->clusterStarted);
         // Perform health checks at intervals.
         while (true) {
-            yield $this->performHealthChecks();
+            $this->performHealthChecks();
             try {
-                yield Workflow::awaitWithTimeout(
+                Workflow::awaitWithTimeout(
                     $this->sleepIntervalSeconds,
                     fn() => $this->state->clusterShutdown || $this->shouldContinueAsNew(),
                 );
@@ -56,7 +56,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             }
             if ($this->shouldContinueAsNew()) {
                 // We don't want to leave any job assignment or deletion handlers half-finished when we continue as new.
-                yield Workflow::await(fn() => Workflow::allHandlersFinished());
+                Workflow::await(fn() => Workflow::allHandlersFinished());
                 trap("Continuing as new");
                 Workflow::continueAsNew(
                     Workflow::getInfo()->type->name,
@@ -66,7 +66,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         }
 
         // Make sure we finish off handlers such as deleting jobs before we complete the workflow.
-        yield Workflow::await(fn() => Workflow::allHandlersFinished());
+        Workflow::await(fn() => Workflow::allHandlersFinished());
         return new ClusterManagerResult(
             \count($this->getAssignedNodes()),
             \count($this->getBadNodes()),
@@ -80,16 +80,16 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         trap("Cluster started");
     }
 
-    public function shutdownCluster()
+    public function shutdownCluster(): void
     {
-        yield Workflow::await(fn() => $this->state->clusterStarted);
+        Workflow::await(fn() => $this->state->clusterStarted);
         $this->state->clusterShutdown = true;
         trap("Cluster shut down");
     }
 
-    public function assignNodesToJob(ClusterManagerAssignNodesToJobInput $input)
+    public function assignNodesToJob(ClusterManagerAssignNodesToJobInput $input): ClusterManagerAssignNodesToJobResult
     {
-        yield Workflow::await(fn() => $this->state->clusterStarted);
+        Workflow::await(fn() => $this->state->clusterStarted);
         // If you want the client to receive a failure, either add an update validator
         // and throw the exception from there.
         // Other exceptions in the main handler will cause the workflow to keep retrying and get it stuck.
@@ -97,7 +97,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             'Cannot assign nodes to a job: Cluster is already shut down', 'CannotAssignNodesToJob', true,
         );
 
-        return yield Workflow::runLocked($this->nodesLock, function () use ($input) {
+        return Workflow::runLocked($this->nodesLock, function () use ($input): ClusterManagerAssignNodesToJobResult {
             // Idempotency guard.
             if (\in_array($input->jobName, $this->state->jobsAssigned, true)) {
                 return new ClusterManagerAssignNodesToJobResult(
@@ -122,28 +122,28 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
              * and allows interleaving with {@see self::deleteJob()} and {@see self::performHealthChecks()},
              * which both touch {@see ClusterManagerState::$nodes}.
              */
-            yield $this->_assignNodesToJob($nodesToAssign, $input->jobName);
+            $this->_assignNodesToJob($nodesToAssign, $input->jobName);
             return new ClusterManagerAssignNodesToJobResult($this->getAssignedNodes($input->jobName));
         });
     }
 
-    public function deleteJob(ClusterManagerDeleteJobInput $input): \Generator
+    public function deleteJob(ClusterManagerDeleteJobInput $input): void
     {
-        yield Workflow::await(fn() => $this->state->clusterStarted);
+        Workflow::await(fn() => $this->state->clusterStarted);
         // If you want the client to receive a failure, either add an update validator
         // and throw the exception from there
         $this->state->clusterShutdown and throw new ApplicationFailure(
             'Cannot delete a job: Cluster is already shut down', 'CannotDeleteJob', true,
         );
 
-        return yield Workflow::runLocked($this->nodesLock, function () use ($input) {
+        Workflow::runLocked($this->nodesLock, function () use ($input): void {
             $nodesToUnassign = \array_keys(\array_filter($this->state->nodes, fn($v) => $v === $input->jobName));
             /**
              * This await would be dangerous without {@see self::$nodesLock} because it yields control
              * and allows interleaving with {@see self::assignNodesToJob()} and {@see self::performHealthChecks()},
              * which all touch {@see ClusterManagerState::$nodes}.
              */
-            yield $this->_unassignNodesForJob($nodesToUnassign, $input->jobName);
+            $this->_unassignNodesForJob($nodesToUnassign, $input->jobName);
         });
     }
 
@@ -169,9 +169,9 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             : \array_keys(\array_filter($this->state->nodes, fn($v) => $v === $jobName));
     }
 
-    private function performHealthChecks(): \Generator
+    private function performHealthChecks(): void
     {
-        return yield Workflow::runLocked($this->nodesLock, function () {
+        Workflow::runLocked($this->nodesLock, function (): void {
             $assignedNodes = $this->getAssignedNodes();
             try {
                 /**
@@ -179,7 +179,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
                  * and allows interleaving with {@see self::assignNodesToJob()} and {@see self::deleteJob()},
                  * which both touch {@see ClusterManagerState::$nodes}.
                  */
-                $badNodes = yield Workflow::executeActivity(
+                $badNodes = Workflow::executeActivity(
                     'find_bad_nodes',
                     [new FindBadNodesInput($assignedNodes)],
                     ActivityOptions::new()->withStartToCloseTimeout('10 seconds')
@@ -210,9 +210,9 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         return false;
     }
 
-    private function _unassignNodesForJob(array $nodesToUnassign, string $jobName): \Generator
+    private function _unassignNodesForJob(array $nodesToUnassign, string $jobName): void
     {
-        yield Workflow::executeActivity(
+        Workflow::executeActivity(
             'unassign_nodes_for_job',
             [new UnassignNodesForJobInput($nodesToUnassign, $jobName)],
             ActivityOptions::new()->withStartToCloseTimeout('10 seconds'),
@@ -223,9 +223,9 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         }
     }
 
-    private function _assignNodesToJob(array $assignedNodes, string $jobName): \Generator
+    private function _assignNodesToJob(array $assignedNodes, string $jobName): void
     {
-        yield Workflow::executeActivity(
+        Workflow::executeActivity(
             'assign_nodes_to_job',
             [new AssignNodesToJobInput($assignedNodes, $jobName)],
             ActivityOptions::new()->withStartToCloseTimeout('10 seconds'),

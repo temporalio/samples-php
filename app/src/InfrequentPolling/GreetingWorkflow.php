@@ -30,7 +30,7 @@ class GreetingWorkflow implements GreetingWorkflowInterface
 
     public function greet(
         string $name
-    ): \Generator {
-        return yield $this->activity->composeGreeting('Hello', $name);
+    ): string {
+        return $this->activity->composeGreeting('Hello', $name);
     }
 }

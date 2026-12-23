@@ -20,7 +20,7 @@ class ChildWorkflow
     #[WorkflowMethod("Child.greet")]
     public function greet(
         string $name
-    ) {
+    ): string {
         return 'Hello ' . $name . ' from child workflow!';
     }
 }

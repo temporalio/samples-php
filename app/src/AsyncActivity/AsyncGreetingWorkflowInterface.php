@@ -19,10 +19,9 @@ interface AsyncGreetingWorkflowInterface
 {
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "AsyncActivity.greet")]
     public function greet(
         string $name
-    );
+    ): string;
 }

@@ -32,10 +32,10 @@ class FileProcessingWorkflow implements FileProcessingWorkflowInterface
         );
     }
 
-    public function processFile(string $sourceURL, string $destinationURL)
+    public function processFile(string $sourceURL, string $destinationURL): string
     {
         /** @var TaskQueueFilenamePair $downloaded */
-        $downloaded = yield $this->defaultStoreActivities->download($sourceURL);
+        $downloaded = $this->defaultStoreActivities->download($sourceURL);
 
         $hostSpecificStore = Workflow::newActivityStub(
             StoreActivitiesInterface::class,
@@ -46,10 +46,10 @@ class FileProcessingWorkflow implements FileProcessingWorkflowInterface
 
         // Call processFile activity to zip the file.
         // Call the activity to process the file using worker-specific task queue.
-        $processed = yield $hostSpecificStore->process($downloaded->filename);
+        $processed = $hostSpecificStore->process($downloaded->filename);
 
         // Call upload activity to upload the zipped file.
-        yield $hostSpecificStore->upload($processed, $destinationURL);
+        $hostSpecificStore->upload($processed, $destinationURL);
 
         return 'OK';
     }

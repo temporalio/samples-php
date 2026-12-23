@@ -30,7 +30,7 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         );
     }
 
-    public function getGreeting(string $name)
+    public function getGreeting(string $name): string
     {
         Workflow::upsertSearchAttributes(
             [
@@ -39,6 +39,6 @@ class GreetingWorkflow implements GreetingWorkflowInterface
             ]
         );
 
-        return yield $this->greetingsActivity->composeGreeting('Hello', $name);
+        return $this->greetingsActivity->composeGreeting('Hello', $name);
     }
 }
