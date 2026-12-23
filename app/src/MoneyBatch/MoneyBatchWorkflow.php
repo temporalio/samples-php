@@ -41,7 +41,7 @@ class MoneyBatchWorkflow implements MoneyBatchWorkflowInterface
         );
     }
 
-    public function deposit(string $toAccountId, int $batchSize)
+    public function deposit(string $toAccountId, int $batchSize): void
     {
         // wait for the completion of all transfers
         Workflow::await(fn() => $this->count === $batchSize);
@@ -51,7 +51,7 @@ class MoneyBatchWorkflow implements MoneyBatchWorkflowInterface
         $this->account->deposit($toAccountId, $referenceID, $this->balance);
     }
 
-    public function withdraw(string $fromAccountId, string $referenceId, int $amountCents)
+    public function withdraw(string $fromAccountId, string $referenceId, int $amountCents): void
     {
         if (isset($this->references[$referenceId])) {
             // duplicate

@@ -32,7 +32,7 @@ class TripBookingWorkflow implements TripBookingWorkflowInterface
         );
     }
 
-    public function bookTrip(string $name)
+    public function bookTrip(string $name): array
     {
         $saga = new Workflow\Saga();
 

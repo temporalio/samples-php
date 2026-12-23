@@ -17,9 +17,8 @@ use Temporal\Workflow\WorkflowMethod;
 #[WorkflowInterface]
 interface CompensateChildWorkflowOperation
 {
-    /** @return void */
     #[WorkflowMethod("Saga.Compensate")]
     public function compensate(
         int $amount
-    );
+    ): void;
 }

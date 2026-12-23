@@ -23,14 +23,14 @@ interface MoneyBatchWorkflowInterface
     public function deposit(
         string $toAccountId,
         int $batchSize
-    );
+    ): void;
 
     #[SignalMethod]
     public function withdraw(
         string $fromAccountId,
         string $referenceId,
         int $amountCents
-    );
+    ): void;
 
     #[QueryMethod]
     public function getBalance(): int;

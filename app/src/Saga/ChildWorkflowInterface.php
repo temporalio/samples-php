@@ -17,9 +17,8 @@ use Temporal\Workflow\WorkflowMethod;
 #[WorkflowInterface]
 interface ChildWorkflowInterface
 {
-    /** @return void */
     #[WorkflowMethod("Saga.ChildWorkflow")]
     public function execute(
         int $amount
-    );
+    ): void;
 }

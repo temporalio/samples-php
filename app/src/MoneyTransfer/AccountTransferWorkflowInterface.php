@@ -23,5 +23,5 @@ interface AccountTransferWorkflowInterface
         string $toAccountId,
         string $referenceId,
         int $amountCents
-    );
+    ): void;
 }

@@ -28,8 +28,8 @@ class CompensateChildWorkflow implements CompensateChildWorkflowOperation
         );
     }
 
-    public function compensate(int $amount)
+    public function compensate(int $amount): void
     {
-        return $this->activity->compensate($amount);
+        $this->activity->compensate($amount);
     }
 }

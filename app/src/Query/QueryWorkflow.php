@@ -20,7 +20,7 @@ class QueryWorkflow implements QueryWorkflowInterface
 {
     private string $message = '';
 
-    public function createGreeting(string $name)
+    public function createGreeting(string $name): void
     {
         $this->message = sprintf('Hello, %s!', $name);
 

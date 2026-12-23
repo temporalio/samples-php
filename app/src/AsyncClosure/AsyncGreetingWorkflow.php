@@ -32,13 +32,13 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
         );
     }
 
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         // Workflow::async runs it's activities and child workflows in a separate coroutine. Use await() to merge
         // it back to parent process.
 
         $first = Workflow::async(
-            function () use ($name) {
+            function () use ($name): string {
                 $hello = $this->greetingActivity->composeGreeting('Hello', $name);
                 $bye = $this->greetingActivity->composeGreeting('Bye', $name);
 
@@ -47,7 +47,7 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
         );
 
         $second = Workflow::async(
-            function () use ($name) {
+            function () use ($name): string {
                 $hello = $this->greetingActivity->composeGreeting('Hola', $name);
                 $bye = $this->greetingActivity->composeGreeting('Chao', $name);
 

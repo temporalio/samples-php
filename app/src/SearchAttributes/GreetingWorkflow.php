@@ -30,7 +30,7 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         );
     }
 
-    public function getGreeting(string $name)
+    public function getGreeting(string $name): string
     {
         Workflow::upsertSearchAttributes(
             [

@@ -19,10 +19,9 @@ interface GreetingWorkflowInterface
 {
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "SearchAttributes")]
     public function getGreeting(
         string $name
-    );
+    ): string;
 }

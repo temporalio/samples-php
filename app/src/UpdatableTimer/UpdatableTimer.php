@@ -28,7 +28,7 @@ class UpdatableTimer
         $this->logger = new Logger();
     }
 
-    public function sleepUntil(int $wakeUpTime)
+    public function sleepUntil(int $wakeUpTime): void
     {
         $time = Carbon::createFromTimestamp($wakeUpTime);
         $this->log("sleepUntil: %s", (string)$time);

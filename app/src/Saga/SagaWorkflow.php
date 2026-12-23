@@ -34,7 +34,7 @@ class SagaWorkflow implements SagaWorkflowInterface
         );
     }
 
-    public function execute()
+    public function execute(): string
     {
         $saga = new Workflow\Saga();
         $saga->setParallelCompensation(true);
@@ -45,7 +45,7 @@ class SagaWorkflow implements SagaWorkflowInterface
             $child->execute(10);
 
             $saga->addCompensation(
-                function () {
+                function (): void {
                     $childCompensation = Workflow::newChildWorkflowStub(CompensateChildWorkflowOperation::class);
                     $childCompensation->compensate(10);
                 }
@@ -59,7 +59,7 @@ class SagaWorkflow implements SagaWorkflowInterface
             // compensation function. In production code please always use Workflow.getLogger
             // to log messages in workflow code.
             $saga->addCompensation(
-                function () {
+                function (): void {
                     (new Logger())->debug("running custom compensation");
                 }
             );

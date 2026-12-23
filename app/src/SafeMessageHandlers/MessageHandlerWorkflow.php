@@ -36,7 +36,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         $this->nodesLock = new Mutex();
     }
 
-    public function run(ClusterManagerInput $input)
+    public function run(ClusterManagerInput $input): ClusterManagerResult
     {
         Workflow::await(fn() => $this->state->clusterStarted);
         // Perform health checks at intervals.
@@ -80,14 +80,14 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         trap("Cluster started");
     }
 
-    public function shutdownCluster()
+    public function shutdownCluster(): void
     {
         Workflow::await(fn() => $this->state->clusterStarted);
         $this->state->clusterShutdown = true;
         trap("Cluster shut down");
     }
 
-    public function assignNodesToJob(ClusterManagerAssignNodesToJobInput $input)
+    public function assignNodesToJob(ClusterManagerAssignNodesToJobInput $input): ClusterManagerAssignNodesToJobResult
     {
         Workflow::await(fn() => $this->state->clusterStarted);
         // If you want the client to receive a failure, either add an update validator
@@ -97,7 +97,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             'Cannot assign nodes to a job: Cluster is already shut down', 'CannotAssignNodesToJob', true,
         );
 
-        return Workflow::runLocked($this->nodesLock, function () use ($input) {
+        return Workflow::runLocked($this->nodesLock, function () use ($input): ClusterManagerAssignNodesToJobResult {
             // Idempotency guard.
             if (\in_array($input->jobName, $this->state->jobsAssigned, true)) {
                 return new ClusterManagerAssignNodesToJobResult(
@@ -127,7 +127,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         });
     }
 
-    public function deleteJob(ClusterManagerDeleteJobInput $input)
+    public function deleteJob(ClusterManagerDeleteJobInput $input): void
     {
         Workflow::await(fn() => $this->state->clusterStarted);
         // If you want the client to receive a failure, either add an update validator
@@ -136,7 +136,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             'Cannot delete a job: Cluster is already shut down', 'CannotDeleteJob', true,
         );
 
-        return Workflow::runLocked($this->nodesLock, function () use ($input) {
+        Workflow::runLocked($this->nodesLock, function () use ($input): void {
             $nodesToUnassign = \array_keys(\array_filter($this->state->nodes, fn($v) => $v === $input->jobName));
             /**
              * This await would be dangerous without {@see self::$nodesLock} because it yields control
@@ -169,9 +169,9 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
             : \array_keys(\array_filter($this->state->nodes, fn($v) => $v === $jobName));
     }
 
-    private function performHealthChecks()
+    private function performHealthChecks(): void
     {
-        return Workflow::runLocked($this->nodesLock, function () {
+        Workflow::runLocked($this->nodesLock, function (): void {
             $assignedNodes = $this->getAssignedNodes();
             try {
                 /**
@@ -210,7 +210,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         return false;
     }
 
-    private function _unassignNodesForJob(array $nodesToUnassign, string $jobName)
+    private function _unassignNodesForJob(array $nodesToUnassign, string $jobName): void
     {
         Workflow::executeActivity(
             'unassign_nodes_for_job',
@@ -223,7 +223,7 @@ class MessageHandlerWorkflow implements MessageHandlerWorkflowInterface
         }
     }
 
-    private function _assignNodesToJob(array $assignedNodes, string $jobName)
+    private function _assignNodesToJob(array $assignedNodes, string $jobName): void
     {
         Workflow::executeActivity(
             'assign_nodes_to_job',

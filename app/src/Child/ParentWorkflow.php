@@ -18,7 +18,7 @@ use Temporal\Workflow;
  */
 class ParentWorkflow implements ParentWorkflowInterface
 {
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         $child = Workflow::newChildWorkflowStub(ChildWorkflow::class);
 

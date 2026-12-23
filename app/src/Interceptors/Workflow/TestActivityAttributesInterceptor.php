@@ -39,7 +39,7 @@ class TestActivityAttributesInterceptor
     }
 
     #[Workflow\WorkflowMethod('Interceptors.TestActivityAttributesInterceptor')]
-    public function execute()
+    public function execute(): string
     {
         // Sleep for 1 second.
         $this->sleeper->sleep(1);
