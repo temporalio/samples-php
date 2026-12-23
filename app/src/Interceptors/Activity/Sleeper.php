@@ -20,7 +20,7 @@ use Temporal\Samples\Interceptors\Attribute\StartToCloseTimeout;
 class Sleeper
 {
     #[ActivityMethod]
-    public function sleep(int $howToSleep)
+    public function sleep(int $howToSleep): string
     {
         \sleep($howToSleep);
         return 'I am awake!';
@@ -28,7 +28,7 @@ class Sleeper
 
     #[StartToCloseTimeout(2)]
     #[ActivityMethod]
-    public function sleep2(int $howToSleep)
+    public function sleep2(int $howToSleep): string
     {
         \sleep($howToSleep);
         return 'I am awake!';

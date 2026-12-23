@@ -27,10 +27,10 @@ class HelloCallerWorkflowImpl implements HelloCallerWorkflow
         );
     }
 
-    public function hello(string $message, Language $language): \Generator
+    public function hello(string $message, Language $language): string
     {
         /** @var NexusOperationHandle<HelloOutput> $handle */
-        $handle = yield $this->sampleNexusService->start(
+        $handle = $this->sampleNexusService->start(
             'hello',
             [new HelloInput($message, $language)],
             HelloOutput::class,
@@ -41,7 +41,7 @@ class HelloCallerWorkflowImpl implements HelloCallerWorkflow
         );
 
         /** @var HelloOutput $output */
-        $output = yield $handle->getResult();
+        $output = $handle->getResult();
 
         return $output->message;
     }

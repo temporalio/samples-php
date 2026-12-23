@@ -29,12 +29,12 @@ class EchoCallerWorkflowImpl implements EchoCallerWorkflow
         );
     }
 
-    public function echo(string $message): \Generator
+    public function echo(string $message): string
     {
         MDC::put('x-nexus-caller-workflow-id', Workflow::getInfo()->execution->getID());
 
         /** @var EchoOutput $output */
-        $output = yield $this->sampleNexusService->echo(new EchoInput($message));
+        $output = $this->sampleNexusService->echo(new EchoInput($message));
         return $output->message;
     }
 }

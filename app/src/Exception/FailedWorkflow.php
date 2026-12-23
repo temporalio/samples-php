@@ -46,9 +46,9 @@ class FailedWorkflow
     #[WorkflowMethod]
     public function getGreeting(
         string $name
-    ) {
+    ): string {
         $child = Workflow::newChildWorkflowStub(ChildWorkflow::class);
 
-        return yield $child->composeGreeting('Hello', $name);
+        return $child->composeGreeting('Hello', $name);
     }
 }

@@ -21,10 +21,9 @@ interface CronWorkflowInterface
 
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "Cron.greet")]
     public function greet(
         string $name
-    );
+    ): string;
 }

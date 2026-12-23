@@ -30,12 +30,12 @@ class HelloCallerWorkflowImpl implements HelloCallerWorkflow
         );
     }
 
-    public function hello(string $message, Language $language): \Generator
+    public function hello(string $message, Language $language): string
     {
         MDC::put('x-nexus-caller-workflow-id', Workflow::getInfo()->execution->getID());
 
         /** @var HelloOutput $output */
-        $output = yield $this->sampleNexusService->hello(new HelloInput($message, $language));
+        $output = $this->sampleNexusService->hello(new HelloInput($message, $language));
         return $output->message;
     }
 }

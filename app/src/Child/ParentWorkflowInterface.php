@@ -18,9 +18,6 @@ use Temporal\Workflow\WorkflowMethod;
 #[WorkflowInterface]
 interface ParentWorkflowInterface
 {
-    /**
-     * @return []string
-     */
     #[WorkflowMethod(name: "Parent.greet")]
-    public function greet( string $name);
+    public function greet( string $name): string;
 }

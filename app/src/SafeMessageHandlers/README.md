@@ -10,7 +10,7 @@ This sample shows off important techniques for handling signals and updates, aka
 * An "Entity" workflow, i.e. a long-lived workflow, periodically "continues as new".  It must do this to prevent its history from growing too large, and it passes its state to the next workflow.
   You can check `Workflow::getInfo()->shouldContinueAsNew` to see when it's time.
 * Most people want their message handlers to finish before the workflow run completes or continues as new.
-  Use `yield Workflow::await(fn() => Workflow::allHandlersFinished())` to achieve this.
+  Use `Workflow::await(fn() => Workflow::allHandlersFinished())` to achieve this.
 * Message handlers can be made idempotent.
   See update `MessageHandlerWorkflow::assignNodesToJob()`.
 

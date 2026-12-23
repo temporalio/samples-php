@@ -14,10 +14,10 @@ use Temporal\Workflow;
 
 class HelloHandlerWorkflowImpl implements HelloHandlerWorkflow
 {
-    public function hello(HelloInput $input): \Generator
+    public function hello(HelloInput $input): HelloOutput
     {
         try {
-            yield Workflow::timer(CarbonInterval::seconds(yield Workflow::sideEffect(fn() => \random_int(0, 4))));
+            Workflow::timer(CarbonInterval::seconds(Workflow::sideEffect(fn() => \random_int(0, 4))));
 
             return match ($input->language) {
                 Language::EN => new HelloOutput("Hello {$input->name} 👋"),
@@ -27,9 +27,9 @@ class HelloHandlerWorkflowImpl implements HelloHandlerWorkflow
                 Language::TR => new HelloOutput("Merhaba {$input->name} 👋"),
             };
         } catch (CanceledFailure $e) {
-            yield Workflow::asyncDetached(function () {
-                yield Workflow::timer(CarbonInterval::seconds(yield Workflow::sideEffect(fn() => \random_int(0, 4))));
-            });
+            Workflow::asyncDetached(function (): void {
+                Workflow::timer(CarbonInterval::seconds(Workflow::sideEffect(fn() => \random_int(0, 4))));
+            })->await();
 
             Workflow::getLogger()->info('HelloHandlerWorkflow was cancelled successfully.');
 

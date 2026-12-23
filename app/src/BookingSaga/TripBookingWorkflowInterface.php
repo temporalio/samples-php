@@ -20,5 +20,5 @@ interface TripBookingWorkflowInterface
     #[WorkflowMethod("BookingSaga")]
     public function bookTrip(
         string $name
-    );
+    ): array;
 }

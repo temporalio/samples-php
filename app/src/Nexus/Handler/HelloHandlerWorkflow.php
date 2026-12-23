@@ -13,5 +13,5 @@ use Temporal\Workflow\WorkflowMethod;
 interface HelloHandlerWorkflow
 {
     #[WorkflowMethod]
-    public function hello(HelloInput $input): \Generator|HelloOutput;
+    public function hello(HelloInput $input): HelloOutput;
 }

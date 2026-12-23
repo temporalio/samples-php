@@ -41,11 +41,11 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         ];
     }
 
-    public function greet(string $name): \Generator
+    public function greet(string $name): string
     {
         $result = [];
         foreach ($this->greetingActivities as $activity) {
-            $result[] = yield $activity->composeGreeting($name);
+            $result[] = $activity->composeGreeting($name);
         }
 
         return join("\n", $result);

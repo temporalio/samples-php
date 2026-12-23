@@ -34,7 +34,7 @@ class SagaWorkflow implements SagaWorkflowInterface
         );
     }
 
-    public function execute()
+    public function execute(): string
     {
         $saga = new Workflow\Saga();
         $saga->setParallelCompensation(true);
@@ -42,33 +42,31 @@ class SagaWorkflow implements SagaWorkflowInterface
         try {
             // The following demonstrate how to compensate sync invocations.
             $child = Workflow::newChildWorkflowStub(ChildWorkflowInterface::class);
-            yield $child->execute(10);
+            $child->execute(10);
 
             $saga->addCompensation(
-                function () {
+                function (): void {
                     $childCompensation = Workflow::newChildWorkflowStub(CompensateChildWorkflowOperation::class);
-                    yield $childCompensation->compensate(10);
+                    $childCompensation->compensate(10);
                 }
             );
 
-            // The following demonstrate how to compensate async invocations.
-            $execute = $this->activity->execute(20);
-            $saga->addCompensation(fn() => yield $this->activity->compensate(20));
-
-            yield $execute;
+            // The following demonstrate how to compensate activity invocations.
+            $saga->addCompensation(fn() => $this->activity->compensate(20));
+            $this->activity->execute(20);
 
             // The following demonstrate the ability of supplying arbitrary lambda as a saga
             // compensation function. In production code please always use Workflow.getLogger
             // to log messages in workflow code.
             $saga->addCompensation(
-                function () {
+                function (): void {
                     (new Logger())->debug("running custom compensation");
                 }
             );
 
             throw new \RuntimeException("some error");
         } catch (\Throwable $e) {
-            yield $saga->compensate();
+            $saga->compensate();
             return "saga was compensated";
         }
     }
