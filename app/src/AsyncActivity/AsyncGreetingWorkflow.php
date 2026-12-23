@@ -37,7 +37,7 @@ class AsyncGreetingWorkflow implements AsyncGreetingWorkflowInterface
         );
     }
 
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         // Workflow::async starts the activity call and returns a scope which can be awaited later.
         $hello = Workflow::async(fn() => $this->greetingActivity->composeGreeting('Hello', $name));

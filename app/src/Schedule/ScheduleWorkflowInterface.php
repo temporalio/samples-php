@@ -22,5 +22,5 @@ interface ScheduleWorkflowInterface
     public const SCHEDULE_ID = 'ScheduleID';
 
     #[WorkflowMethod(name: self::WORKFLOW_TYPE)]
-    public function greet(string $name);
+    public function greet(string $name): string;
 }

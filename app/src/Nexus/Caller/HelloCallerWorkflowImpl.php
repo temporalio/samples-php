@@ -27,7 +27,7 @@ class HelloCallerWorkflowImpl implements HelloCallerWorkflow
         );
     }
 
-    public function hello(string $message, Language $language)
+    public function hello(string $message, Language $language): string
     {
         /** @var NexusOperationHandle<HelloOutput> $handle */
         $handle = $this->sampleNexusService->start(

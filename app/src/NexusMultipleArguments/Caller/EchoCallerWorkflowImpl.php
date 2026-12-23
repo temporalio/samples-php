@@ -27,7 +27,7 @@ class EchoCallerWorkflowImpl implements EchoCallerWorkflow
         );
     }
 
-    public function echo(string $message)
+    public function echo(string $message): string
     {
         /** @var EchoOutput $output */
         $output = $this->sampleNexusService->echo(new EchoInput($message));

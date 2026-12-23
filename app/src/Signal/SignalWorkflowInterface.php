@@ -19,10 +19,10 @@ use Temporal\Workflow\WorkflowMethod;
 interface SignalWorkflowInterface
 {
     /**
-     * @return []string
+     * @return list<string>
      */
     #[WorkflowMethod(name: "Signal.greet")]
-    public function greet();
+    public function greet(): array;
 
     /**
      * Receives name through an external signal.

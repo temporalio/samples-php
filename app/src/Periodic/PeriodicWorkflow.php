@@ -48,7 +48,7 @@ class PeriodicWorkflow implements PeriodicWorkflowInterface
         $this->logger = new Logger();
     }
 
-    public function greetPeriodically(string $name, int $count = 0)
+    public function greetPeriodically(string $name, int $count = 0): string
     {
         // Loop the predefined number of times then continue this workflow as new.
         // This is needed to periodically truncate the history size.

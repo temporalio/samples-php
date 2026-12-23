@@ -30,7 +30,7 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
         );
     }
 
-    public function run(string $jobName)
+    public function run(string $jobName): string
     {
         /** @var NexusOperationHandle<JobResult> $handle */
         $handle = $this->stub->start(
@@ -48,7 +48,7 @@ class JobCallerWorkflowImpl implements JobCallerWorkflow
 
         $handle2 = null;
         $failure = null;
-        $scope = Workflow::async(function () use ($jobName, &$handle2, &$failure) {
+        $scope = Workflow::async(function () use ($jobName, &$handle2, &$failure): void {
             try {
                 $handle2 = $this->stub->start(
                     'startJob',

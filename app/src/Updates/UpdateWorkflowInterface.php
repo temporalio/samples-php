@@ -24,14 +24,10 @@ interface UpdateWorkflowInterface
 {
     #[WorkflowMethod('Zonk.start')]
     #[ReturnType(State::class)]
-    public function handle(int $maxTries = 5);
+    public function handle(int $maxTries = 5): State;
 
-    /**
-     * @return State
-     */
     #[UpdateMethod(name: 'rollDices')]
-    #[ReturnType(State::class)]
-    public function roll();
+    public function roll(): State;
 
     #[UpdateValidatorMethod(forUpdate: 'rollDices')]
     public function validateRoll(): void;
@@ -40,11 +36,9 @@ interface UpdateWorkflowInterface
      * Choose scoring dices to set aside
      *
      * @param list<non-empty-string> $colors
-     * @return State
      */
     #[UpdateMethod(name: 'chooseDices')]
-    #[ReturnType(State::class)]
-    public function choose(array $colors);
+    public function choose(array $colors): State;
 
     #[UpdateValidatorMethod(forUpdate: 'chooseDices')]
     public function validateChoose(array $colors): void;
@@ -55,8 +49,7 @@ interface UpdateWorkflowInterface
      * Note: the method has no validator
      */
     #[UpdateMethod]
-    #[ReturnType(State::class)]
-    public function complete();
+    public function complete(): State;
 
     #[QueryMethod]
     public function getState(): State;

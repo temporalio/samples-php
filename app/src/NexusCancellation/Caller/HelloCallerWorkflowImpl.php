@@ -30,7 +30,7 @@ class HelloCallerWorkflowImpl implements HelloCallerWorkflow
         );
     }
 
-    public function hello(string $message)
+    public function hello(string $message): string
     {
         $promises = [];
 

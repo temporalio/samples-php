@@ -35,7 +35,7 @@ class ChildWorkflow
     public function composeGreeting(
         string $greeting,
         string $name
-    ) {
+    ): string {
         return $this->greetingActivity->fail($greeting, $name);
     }
 }

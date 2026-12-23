@@ -32,7 +32,7 @@ class SubscriptionWorkflow implements SubscriptionWorkflowInterface
         );
     }
 
-    public function subscribe(string $userID)
+    public function subscribe(string $userID): void
     {
         $this->account->sendWelcomeEmail($userID);
 
@@ -53,7 +53,7 @@ class SubscriptionWorkflow implements SubscriptionWorkflowInterface
             }
         } catch (CanceledFailure $e) {
             Workflow::asyncDetached(
-                function () use ($userID) {
+                function () use ($userID): void {
                     $this->account->processSubscriptionCancellation($userID);
                     $this->account->sendSorryToSeeYouGoEmail($userID);
                 }

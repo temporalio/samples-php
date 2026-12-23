@@ -22,7 +22,7 @@ class SignalWorkflow implements SignalWorkflowInterface
     private array $input = [];
     private bool $exit = false;
 
-    public function greet()
+    public function greet(): array
     {
         $result = [];
         while (true) {

@@ -32,7 +32,7 @@ class FileProcessingWorkflow implements FileProcessingWorkflowInterface
         );
     }
 
-    public function processFile(string $sourceURL, string $destinationURL)
+    public function processFile(string $sourceURL, string $destinationURL): string
     {
         /** @var TaskQueueFilenamePair $downloaded */
         $downloaded = $this->defaultStoreActivities->download($sourceURL);

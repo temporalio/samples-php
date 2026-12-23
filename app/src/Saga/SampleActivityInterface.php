@@ -16,7 +16,7 @@ use Temporal\Activity\ActivityInterface;
 #[ActivityInterface(prefix: "Saga.")]
 interface SampleActivityInterface
 {
-    public function execute(int $amount);
+    public function execute(int $amount): void;
 
-    public function compensate(int $amount);
+    public function compensate(int $amount): void;
 }

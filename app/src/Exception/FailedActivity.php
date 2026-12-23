@@ -16,7 +16,7 @@ use Temporal\Activity\ActivityInterface;
 #[ActivityInterface]
 class FailedActivity
 {
-    public function fail(string $greeting, string $name)
+    public function fail(string $greeting, string $name): string
     {
         throw new \Error($greeting . ' ' . $name . '!');
     }

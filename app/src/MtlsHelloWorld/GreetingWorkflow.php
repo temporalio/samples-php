@@ -34,7 +34,7 @@ class GreetingWorkflow
     }
 
     #[Workflow\WorkflowMethod]
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         // This is a blocking call that returns only after the activity has completed.
         return $this->greetingActivity->composeGreeting('Hello', $name);

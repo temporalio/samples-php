@@ -34,7 +34,7 @@ class CronWorkflow implements CronWorkflowInterface
         );
     }
 
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         return $this->greetingActivity->composeGreeting('Hello', $name);
     }

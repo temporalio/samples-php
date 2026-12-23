@@ -44,12 +44,12 @@ class GreetingWorkflow implements GreetingWorkflowInterface
             ->withCancellationType(ActivityCancellationType::WAIT_CANCELLATION_COMPLETED);
     }
 
-    public function greet(string $name)
+    public function greet(string $name): array
     {
         $results = [];
 
         $scope = Workflow::async(
-            function () use ($name, &$results) {
+            function () use ($name, &$results): void {
                 foreach ($this->messages as $i => $msg) {
                     $results[] = Workflow::getCurrentContext()->executeActivity(
                         'CancellationScope.ComposeGreeting',

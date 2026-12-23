@@ -19,5 +19,5 @@ interface FileProcessingWorkflowInterface
     public function processFile(
         string $sourceURL,
         string $destinationURL
-    );
+    ): string;
 }

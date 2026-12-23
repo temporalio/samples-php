@@ -21,10 +21,9 @@ interface PeriodicWorkflowInterface
 
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "Periodic.greet")]
     public function greetPeriodically(
         string $name
-    );
+    ): string;
 }

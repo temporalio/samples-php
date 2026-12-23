@@ -27,7 +27,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
 {
     private State $state;
 
-    public function handle(int $maxTries = 3)
+    public function handle(int $maxTries = 3): State
     {
         $this->state = new State();
 
@@ -36,7 +36,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         return $this->state;
     }
 
-    public function roll()
+    public function roll(): State
     {
         $this->state->dices = $this->state->dices->isEmpty()
             ? $this->resetDices()
@@ -57,7 +57,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         $this->state->canRoll or throw new \Exception('Invalid roll action');
     }
 
-    public function choose(array $colors)
+    public function choose(array $colors): State
     {
         // Take dices
         $dices = Rules::takeDices($this->state, $colors, true);
@@ -87,7 +87,7 @@ class UpdateWorkflow implements UpdateWorkflowInterface
         Rules::calcDicesScore($dices);
     }
 
-    public function complete()
+    public function complete(): State
     {
         $this->state->ended = true;
         return $this->state;

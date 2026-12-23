@@ -27,7 +27,7 @@ class HelloHandlerWorkflowImpl implements HelloHandlerWorkflow
                 Language::TR => new HelloOutput("Merhaba {$input->name} 👋"),
             };
         } catch (CanceledFailure $e) {
-            Workflow::asyncDetached(function () {
+            Workflow::asyncDetached(function (): void {
                 Workflow::timer(CarbonInterval::seconds(Workflow::sideEffect(fn() => \random_int(0, 4))));
             })->await();
 

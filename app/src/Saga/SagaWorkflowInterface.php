@@ -24,5 +24,5 @@ interface SagaWorkflowInterface
      * compensation functions according to the policy specified in SagaOptions.
      */
     #[WorkflowMethod("Saga")]
-    public function execute();
+    public function execute(): string;
 }

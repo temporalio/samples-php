@@ -20,5 +20,5 @@ interface SubscriptionWorkflowInterface
     #[WorkflowMethod]
     public function subscribe(
         string $userID
-    );
+    ): void;
 }

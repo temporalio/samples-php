@@ -11,5 +11,5 @@ use Temporal\Workflow\WorkflowMethod;
 interface JobCallerWorkflow
 {
     #[WorkflowMethod]
-    public function run(string $jobName);
+    public function run(string $jobName): string;
 }

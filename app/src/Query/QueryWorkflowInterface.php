@@ -20,12 +20,11 @@ interface QueryWorkflowInterface
 {
     /**
      * @param string $name
-     * @return string
      */
     #[WorkflowMethod(name: "QueryWorkflow.createGreeting")]
     public function createGreeting(
         string $name
-    );
+    ): void;
 
     #[QueryMethod]
     public function queryGreeting(): string;

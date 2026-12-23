@@ -41,7 +41,7 @@ class GreetingWorkflow implements GreetingWorkflowInterface
         ];
     }
 
-    public function greet(string $name)
+    public function greet(string $name): string
     {
         $result = [];
         foreach ($this->greetingActivities as $activity) {
