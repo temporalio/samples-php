@@ -12,7 +12,9 @@ $environment = Environment::create();
 
 $sysInfo = \Temporal\Testing\SystemInfo::detect();
 
-$environment->startTemporalTestServer();
+$environment->startTemporalServer(
+    parameters: ['--dynamic-config-value', 'frontend.activityAPIsEnabled=true'],
+);
 $environment->startRoadRunner(
     rrCommand: [$sysInfo->rrExecutable, 'serve', '-c', '.rr.test.yaml', '-w', 'tests/Feature'],
     commandTimeout: 5,
