@@ -179,6 +179,8 @@ The following samples demonstrate some of the more complex aspects associated wi
 
 - **[Interceptors](https://github.com/temporalio/samples-php/tree/master/app/src/Interceptors)**: Demonstrates how to use Workflow and Activity interceptors to implement custom logic.
 
+- **[AWS Lambda](https://github.com/temporalio/samples-php/tree/master/app/src/Lambda)**: Demonstrates running a Worker as an AWS Lambda custom runtime, where a Workflow outlives a single invocation.
+
 - **[ExternalStorage](https://github.com/temporalio/samples-php/tree/master/app/src/ExternalStorage)**: Demonstrates how to store large payloads in S3 and keep only references in the Workflow history.
 
 ### Testing samples
